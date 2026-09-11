@@ -1,0 +1,195 @@
+% Ming-Ju Yang CV — migrated from RenderCV (sb2nov)
+% Overleaf: Menu → Compiler → XeLaTeX (or use pdfLaTeX / Tectonic)
+\documentclass[9pt,letterpaper]{extarticle}
+
+\usepackage[top=0.85cm,bottom=1.2cm,left=1.3cm,right=1.3cm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{setspace}
+\usepackage{parskip}
+
+\definecolor{linkblue}{RGB}{0,79,144}
+\definecolor{muted}{RGB}{128,128,128}
+
+\hypersetup{
+  colorlinks=true,
+  urlcolor=linkblue,
+  linkcolor=linkblue,
+  pdfauthor={Ming-Ju Yang},
+  pdftitle={YANG, MING-JU — CV}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\footskip}{18pt}
+\fancyfoot[C]{\footnotesize\color{muted}YANG, MING-JU - Page \thepage\ of \pageref{LastPage}}
+
+\titleformat{\section}
+  {\large\bfseries\raggedright}
+  {}{0em}{}[\vspace{-0.4em}{\hrule height 0.5pt}\vspace{0.22em}]
+\titlespacing*{\section}{0pt}{0.38cm}{0.22cm}
+
+\setlist[itemize]{
+  leftmargin=1.2em,
+  itemsep=0.12em,
+  parsep=0pt,
+  topsep=0.2em,
+  partopsep=0pt
+}
+\setlength{\parindent}{0pt}
+\setstretch{0.98}
+
+\newcommand{\dateright}[1]{\hfill{\small\textit{#1}}}
+\newcommand{\locdate}[2]{%
+  \hfill\begin{tabular}[t]{r@{}}
+  \small\textit{#1}\\[-0.1em]
+  \small\textit{#2}
+  \end{tabular}%
+}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{26}{30}\selectfont\bfseries YANG, MING-JU}\\[0.25em]
+  {\normalsize AI Engineer Candidate --- AI Agents / ML Systems / Computer Vision}\\[0.3em]
+  {\footnotesize\color{muted}Last updated in Mar 2026}\\[0.55em]
+  {\small
+    Taipei, Taiwan
+    $\;\cdot\;$
+    \href{mailto:ymj0983671795@gmail.com}{ymj0983671795@gmail.com}
+    $\;\cdot\;$
+    +886-983-671-795
+  }\\[0.25em]
+  {\small
+    \href{https://www.linkedin.com/in/mingju-yang}{LinkedIn}
+    $\;\cdot\;$
+    \href{https://github.com/YMJ1123}{GitHub}
+  }
+\end{center}
+\vspace{0.15em}
+
+\section*{Education}
+\noindent\textbf{National Taiwan University}\locdate{Taipei, Taiwan}{Sept 2024 -- present}\\
+{\small\textit{MS in EECS, Biomedical Electronics and Bioinformatics}}
+\begin{itemize}
+  \item \textbf{Research focus}: Metagenomics, Deep Learning, Foundation Models
+  \item \textbf{Courses:} Applied Deep Learning (A+), Web Programming (A+), Embedded System Design (A+)
+\end{itemize}
+\vspace{0.22em}
+\noindent\textbf{National Taiwan University}\locdate{Taipei, Taiwan}{Sept 2020 -- June 2024}\\
+{\small\textit{BS in Biomechatronics Engineering}}
+\begin{itemize}
+  \item \textbf{Courses:} Bioinformatics Algorithms (A-), Practical Data Structures and Algorithms (A-), Machine Learning (A-)
+\end{itemize}
+
+\section*{Experience}
+\noindent\textbf{Innovation \& R\&D Intern Engineer}\\[-0.05em]
+{\small\textit{ATEN International Co., Ltd.}}\locdate{New Taipei City, Taiwan}{July 2024 -- Sept 2024}\\[0.15em]
+{\small Computer vision preprocessing and internal AI tooling prototypes for factory scenarios.}
+\begin{itemize}
+  \item Built an operator-facing QT application used by \textbf{10 operators} to collect data and train custom image recognition models for on-site use
+  \item Developed image deblurring and preprocessing pipelines for factory scenarios using Python and OpenCV
+  \item Collaborated with UI/UX designers and PMs to prototype an internal AI presentation assistant
+\end{itemize}
+\vspace{0.22em}
+\noindent\textbf{Software Engineer}\\[-0.05em]
+{\small\textit{MISSMI Intelligence Co., Ltd.}}\locdate{Remote (Taipei, Taiwan)}{Jan 2024 -- present}\\[0.15em]
+{\small In charge of a production-grade bioinformatics pipeline for national precision medicine programs.}
+\begin{itemize}
+  \item Owned the end-to-end Python pipeline for TPM array and WGS processing (scheduling/monitoring via Airflow), delivering \textbf{5+ cases/month} ($\sim$\textbf{NT\$150K+ service value/month}) with automated validation, retry/resume, and structured logging
+  \item Implemented variant processing workflows converting PLINK formats to normalized VCFs and annotating disease-specific variants against curated databases
+\end{itemize}
+
+\section*{Projects}
+\noindent\textbf{\href{https://github.com/YMJ1123/ShoppingList-Discord-Bot}{AI-Powered Discord ShoppingList Aggregator}}\dateright{Oct 2025 -- present}\\[0.1em]
+{\small AI-powered Discord chatbot that aggregates a 19-member group's Taobao/JD wishlists with biweekly summarization, enabling consolidated checkout via n8n workflows to reduce fragmented shipments.}
+\begin{itemize}
+  \item Served \textbf{19 active users}; aggregated \textbf{30+} wishlist items and enabled consolidated orders, estimating \textbf{$\sim$NT\$1,300} shipping savings by reducing fragmented shipments
+  \item Integrated Discord webhooks $\rightarrow$ \textbf{n8n} automation $\rightarrow$ Google Sheets to maintain a shared, auditable wishlist and biweekly order summary (end-to-end workflow)
+  \item Processed natural-language commands via LLM/agents with structured outputs (e.g., ``@bot I want to buy 1 set of black slippers at [link]'') with validation and robust error handling
+\end{itemize}
+\vspace{0.15em}
+\noindent\textbf{\href{https://github.com/YMJ1123/Team-14-Take-6-}{Real-Time Multiplayer Web Game (Team-14-Take-6-)}}\dateright{Apr 2025 -- May 2025}\\[0.1em]
+{\small Full-stack real-time multiplayer web application with Django, React, WebSocket, and PostgreSQL.}
+\begin{itemize}
+  \item Designed REST APIs and WebSocket state synchronization (Django Channels) for real-time gameplay
+  \item Implemented backend game logic (turn management, scoring, state transitions) and relational database schemas
+  \item Managed player lifecycle events: connect/disconnect/reconnect and game cleanup
+\end{itemize}
+\vspace{0.15em}
+\noindent\textbf{\href{https://youtu.be/70q32ctHWOQ}{LLM-based Generative Agents --- AI-Agent roleplay system}}\dateright{Mar 2024 -- June 2024}\\[0.1em]
+{\small Modular, stateful multi-agent system using LLMs to simulate human-like behaviors with long-horizon memory.}
+\begin{itemize}
+  \item Built modules: perception, memory stream, retrieval, planning, action, reflection
+  \item Implemented long-term memory mechanisms to maintain behavioral consistency over extended simulations
+  \item Improved prompt stability and output formatting for more reliable agent execution
+\end{itemize}
+\vspace{0.15em}
+\noindent\textbf{\href{https://github.com/YMJ1123/Smart-Security-Camera-Alert-System}{Smart Security Camera Alert System}}\dateright{Oct 2025 -- Dec 2025}\\[0.1em]
+{\small Edge AI smart surveillance on RPi 5 with on-device person detection, pan-tilt tracking, and alerting.}
+\begin{itemize}
+  \item Real-time detection with YOLO11n + PiCamera2 (320$\times$320; $\sim$8--15 FPS on RPi 5)
+  \item Pan-tilt tracking via PCA9685 PWM + tuned P-controller (Kp=0.15) with dead-zone for stable motion
+  \item Debounced intrusion events (Tin=5, Tout=8) to reduce transient false triggers
+  \item Buzzer + email snapshot alerts; CSV logging. Measured: 0.72 s detection$\rightarrow$alarm, 96\% email success (48/50)
+\end{itemize}
+\vspace{0.15em}
+\noindent\textbf{\href{https://github.com/YMJ1123/fireflies_sync_demo}{Fireflies Synchronization Simulation (Kuramoto / Pulse-coupled Oscillators)}}\dateright{July 2025}\\[0.1em]
+{\small Interactive simulation and visualization of synchronization dynamics.}
+\begin{itemize}
+  \item Implemented pulse-coupled oscillator and Kuramoto synchronization models
+  \item Built browser-based and notebook-based visualization tools for emergent behaviors
+\end{itemize}
+
+\section*{Certifications and Awards}
+\noindent\textbf{TSMC Semiconductor Curriculum Certificate}\locdate{NTU \& TSMC}{Sept 2020 -- Nov 2025}\\
+{\small Completed joint semiconductor curriculum covering manufacturing processes and device fundamentals.}
+\vspace{0.22em}
+\noindent\textbf{Winner of the Taiwan Space Agency Special Award}\dateright{Oct 2023}\\
+{\small 2023 NASA International Space Apps Challenge}
+
+\section*{Research}
+\noindent\textbf{Token-level Genomic Foundation Model for Metagenomic Read Classification}\dateright{Feb 2025 -- present}\\[0.1em]
+{\small Graduate research leveraging a 500M-param foundation model with LoRA fine-tuning for metagenomic classification.}
+\begin{itemize}
+  \item Designed a token-level classification architecture that preserves full sequence-of-token embeddings with learnable attention pooling, replacing conventional mean-pooled representations
+  \item Implemented parameter-efficient fine-tuning (\textbf{LoRA}, 1.1\% trainable params) with two-phase training, mixed-precision, and reverse-complement test-time augmentation
+  \item Conducted systematic ablation across 10+ experiments (RC strategies, logit adjustment, class-aware sampling, hierarchical genus-species evaluation) on 120 genera / 1,535 species
+\end{itemize}
+\vspace{0.15em}
+\noindent\textbf{Deep Learning for Species Identification: From Gut Microbes to Soil Ecosystems}\dateright{Sept 2022 -- Sept 2024}\\[0.1em]
+{\small Undergraduate research (NSTC program) extended to ISMAB 2024 poster presentation.}
+\begin{itemize}
+  \item Built a deep learning pipeline using Transformer-based model for genus/species-level classification of short metagenomic reads from both human gut and soil samples
+  \item Analyzed 558 fecal metagenomic samples across CRC, adenoma, and healthy cohorts; identified differentially abundant taxa and benchmarked ML models (KNN, LR, RF, XGBoost) for disease classification
+  \item Extended the framework to soil metagenomics (RefSoil, 922 genomes), identifying 90 differentially abundant genera and evaluating soil health classification, presented findings at ISMAB 2024 as a poster
+\end{itemize}
+
+\section*{Skills}
+\noindent\textbf{ML \& AI:} PyTorch, Transformers, scikit-learn, XGBoost, LLMs, n8n, LoRA, mcp, AI agent (skills/tool-use)\\[0.12em]
+\noindent\textbf{Programming:} C/C++, Python, Java, JavaScript\\[0.12em]
+\noindent\textbf{Backend \& Systems:} Django, REST APIs, WebSocket, PostgreSQL\\[0.12em]
+\noindent\textbf{Tooling:} Docker, Git, Linux, \LaTeX\quad\textbf{Computer Vision:} OpenCV\\[0.12em]
+\noindent\textbf{Languages:} Chinese (Native), English (Fluent --- \textbf{TOEIC 910, TOEFL iBT 100})
+
+\section*{Extracurricular Activities}
+\begin{itemize}
+  \item \textbf{Fitness \& Sports:} Gym 2$\sim$3 times a week; occasionally running and playing basketball (discipline, consistency, and stress management)
+  \item \textbf{Volunteer Experience:} International Companion for Learning (ICL) --- supported kids from rural area with international students and cultural exchange
+  \item \textbf{Interests:} Scripted mystery games, singing, football
+\end{itemize}
+
+\end{document}

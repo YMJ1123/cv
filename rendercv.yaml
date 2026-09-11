@@ -1,0 +1,170 @@
+cv:
+  name: "YANG, MING-JU"
+  headline: "AI Engineer Candidate — AI Agents / ML Systems / Computer Vision"
+  location: "Taipei, Taiwan"
+  email: "ymj0983671795@gmail.com"
+  photo:
+  phone: "+886-983-671-795"
+  website:
+  social_networks:
+    - network: "LinkedIn"
+      username: "mingju-yang"
+    - network: "GitHub"
+      username: "YMJ1123"
+  custom_connections:
+  sections:
+    education:
+      - institution: "National Taiwan University"
+        area: "EECS, Biomedical Electronics and Bioinformatics"
+        degree: "MS"
+        date:
+        start_date: "2024-09"
+        end_date: "present"
+        location: "Taipei, Taiwan"
+        summary:
+        highlights:
+          - "**Research focus**: Metagenomics, Deep Learning, Foundation Models"
+          - "**Courses: **Applied Deep Learning (A+), Web Programming (A+), Embedded System Design (A+)"
+      - institution: "National Taiwan University"
+        area: "Biomechatronics Engineering"
+        degree: "BS"
+        date:
+        start_date: "2020-09"
+        end_date: "2024-06"
+        location: "Taipei, Taiwan"
+        summary:
+        highlights:
+          - "**Courses: **Bioinformatics Algorithms (A-), Practical Data Structures and Algorithms (A-), Machine Learning (A-)"
+    experience:
+      - company: "ATEN International Co., Ltd."
+        position: "Innovation & R&D Intern Engineer"
+        date:
+        start_date: "2024-07"
+        end_date: "2024-09"
+        location: "New Taipei City, Taiwan"
+        summary: "Computer vision preprocessing and internal AI tooling prototypes for factory scenarios."
+        highlights:
+          - "Built an operator-facing QT application used by **10 operators** to collect data and train custom image recognition models for on-site use"
+          - "Developed image deblurring and preprocessing pipelines for factory scenarios using Python and OpenCV"
+          - "Collaborated with UI/UX designers and PMs to prototype an internal AI presentation assistant"
+      - company: "MISSMI Intelligence Co., Ltd."
+        position: "Software Engineer"
+        date:
+        start_date: "2024-01"
+        end_date: "present"
+        location: "Remote (Taipei, Taiwan)"
+        summary: "In charge of a production-grade bioinformatics pipeline for national precision medicine programs."
+        highlights:
+          - "Owned the end-to-end Python pipeline for TPM array and WGS processing (scheduling/monitoring via Airflow), delivering **5+ cases/month** (~**NT$150K+ service value/month**) with automated validation, retry/resume, and structured logging"
+          - "Implemented variant processing workflows converting PLINK formats to normalized VCFs and annotating disease-specific variants against curated databases"
+    projects:
+      - name: "[AI-Powered Discord ShoppingList Aggregator](https://github.com/YMJ1123/ShoppingList-Discord-Bot)"
+        date:
+        start_date: "2025-10"
+        end_date: "present"
+        location:
+        summary: "AI-powered Discord chatbot that aggregates a 19-member group's Taobao/JD wishlists with biweekly summarization, enabling consolidated checkout via n8n workflows to reduce fragmented shipments."
+        highlights:
+          - "Served **19 active users**; aggregated **30+** wishlist items and enabled consolidated orders, estimating **~NT$1,300** shipping savings by reducing fragmented shipments"
+          - "Integrated Discord webhooks → **n8n** automation → Google Sheets to maintain a shared, auditable wishlist and biweekly order summary (end-to-end workflow)"
+          - "Processed natural-language commands via LLM/agents with structured outputs (e.g., \"@bot I want to buy 1 set of black slippers at [link]\") with validation and robust error handling"
+      - name: "[Real-Time Multiplayer Web Game (Team-14-Take-6-)](https://github.com/YMJ1123/Team-14-Take-6-)"
+        date:
+        start_date: "2025-04"
+        end_date: "2025-05"
+        location:
+        summary: "Full-stack real-time multiplayer web application with Django, React, WebSocket, and PostgreSQL."
+        highlights:
+          - "Designed REST APIs and WebSocket state synchronization (Django Channels) for real-time gameplay"
+          - "Implemented backend game logic (turn management, scoring, state transitions) and relational database schemas"
+          - "Managed player lifecycle events: connect/disconnect/reconnect and game cleanup"
+      - name: "[LLM-based Generative Agents — AI-Agent roleplay system](https://youtu.be/70q32ctHWOQ)"
+        date:
+        start_date: "2024-03"
+        end_date: "2024-06"
+        location:
+        summary: "Modular, stateful multi-agent system using LLMs to simulate human-like behaviors with long-horizon memory."
+        highlights:
+          - "Built modules: perception, memory stream, retrieval, planning, action, reflection"
+          - "Implemented long-term memory mechanisms to maintain behavioral consistency over extended simulations"
+          - "Improved prompt stability and output formatting for more reliable agent execution"
+      - name: "[Smart Security Camera Alert System](https://github.com/YMJ1123/Smart-Security-Camera-Alert-System)"
+        date:
+        start_date: "2025-10"
+        end_date: "2025-12"
+        location:
+        summary: "Edge AI smart surveillance on RPi 5 with on-device person detection, pan-tilt tracking, and alerting."
+        highlights:
+          - "Real-time detection with YOLO11n + PiCamera2 (320×320; ~8–15 FPS on RPi 5)"
+          - "Pan-tilt tracking via PCA9685 PWM + tuned P-controller (Kp=0.15) with dead-zone for stable motion"
+          - "Debounced intrusion events (Tin=5, Tout=8) to reduce transient false triggers"
+          - "Buzzer + email snapshot alerts; CSV logging. Measured: 0.72 s detection→alarm, 96% email success (48/50)"
+      - name: "[Fireflies Synchronization Simulation (Kuramoto / Pulse-coupled Oscillators)](https://github.com/YMJ1123/fireflies_sync_demo)"
+        date: "2025-07"
+        location:
+        summary: "Interactive simulation and visualization of synchronization dynamics."
+        highlights:
+          - "Implemented pulse-coupled oscillator and Kuramoto synchronization models"
+          - "Built browser-based and notebook-based visualization tools for emergent behaviors"
+    certifications and Awards:
+      - name: "**TSMC Semiconductor Curriculum Certificate **"
+        start_date: "2020-09"
+        end_date: "2025-11"
+        location: "NTU & TSMC"
+        summary: "Completed joint semiconductor curriculum covering manufacturing processes and device fundamentals"
+      - name: "Winner of the Taiwan Space Agency Special Award"
+        date: "2023-10"
+        summary: "2023 NASA International Space Apps Challenge"
+    research:
+      - name: "Token-level Genomic Foundation Model for Metagenomic Read Classification"
+        start_date: "2025-02"
+        end_date: "present"
+        summary: "Graduate research leveraging a 500M-param foundation model with LoRA fine-tuning for metagenomic classification."
+        highlights:
+          - "Designed a token-level classification architecture that preserves full sequence-of-token embeddings with learnable attention pooling, replacing conventional mean-pooled representations"
+          - "Implemented parameter-efficient fine-tuning (**LoRA**, 1.1% trainable params) with two-phase training, mixed-precision, and reverse-complement test-time augmentation"
+          - "Conducted systematic ablation across 10+ experiments (RC strategies, logit adjustment, class-aware sampling, hierarchical genus-species evaluation) on 120 genera / 1,535 species"
+      - name: "Deep Learning for Species Identification: From Gut Microbes to Soil Ecosystems"
+        start_date: "2022-09"
+        end_date: "2024-09"
+        summary: "Undergraduate research (NSTC program) extended to ISMAB 2024 poster presentation. "
+        highlights:
+          - "Built a deep learning pipeline using Transformer-based model for genus/species-level classification of short metagenomic reads from both human gut and soil samples"
+          - "Analyzed 558 fecal metagenomic samples across CRC, adenoma, and healthy cohorts; identified differentially abundant taxa and benchmarked ML models (KNN, LR, RF, XGBoost) for disease classification"
+          - "Extended the framework to soil metagenomics (RefSoil, 922 genomes), identifying 90 differentially abundant genera and evaluating soil health classification, presented findings at ISMAB 2024 as a poster "
+    skills:
+      - label: "ML & AI"
+        details: "PyTorch, Transformers, scikit-learn, XGBoost, LLMs, n8n, LoRA, mcp, AI agent (skills/tool-use)"
+      - label: "Programming"
+        details: "C/C++, Python, Java, JavaScript"
+      - label: "Backend & Systems"
+        details: "Django, REST APIs, WebSocket, PostgreSQL"
+      - label: "Tooling"
+        details: "Docker, Git, Linux, LaTeX                      **Computer Vision:** OpenCV"
+      - label: "Languages"
+        details: "Chinese (Native), English (Fluent — **TOEIC 910, TOEFL iBT 100**)"
+    extracurricular_activities:
+      - bullet: "**Fitness & Sports: **Gym 2~3 times a week; occasionally running and playing basketball (discipline, consistency, and stress management)"
+      - bullet: "**Volunteer Experience: **International Companion for Learning (ICL) — supported kids from rural area with international students and cultural exchange"
+      - bullet: "**Interests: **Scripted mystery games, singing, football"
+design:
+  theme: "sb2nov"
+  page:
+    size: "us-letter"
+    top_margin: "1cm"
+    bottom_margin: "1cm"
+    left_margin: "1.5cm"
+    right_margin: "1.5cm"
+    show_page_numbering: true
+    show_last_updated_date: true
+  colors:
+    text: "rgb(0, 0, 0)"
+    name: "rgb(0, 0, 0)"
+    connections: "rgb(0, 0, 0)"
+    section_titles: "rgb(0, 0, 0)"
+    links: "rgb(0, 79, 144)"
+    last_updated_date_and_page_numbering: "rgb(128, 128, 128)"
+rendercv_settings:
+  date: "2026-03-05"
+  bold_keywords: []
+  sort_entries: "none"
