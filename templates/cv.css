@@ -1,0 +1,60 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: #18263a;
+  font: 10pt/1.28 Arial, "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+html:lang(zh-Hant) body { font-family: "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif; }
+h1, h2, h3, p, ul { margin: 0; }
+h1 { font-size: 25pt; letter-spacing: -.025em; }
+h1 span { margin-left: .5em; color: #475a72; font-size: 12pt; font-weight: 400; letter-spacing: normal; }
+.role { font-size: 11pt; font-weight: 600; }
+a { color: #144e80; text-decoration: none; }
+section { margin-top: 9pt; }
+h2 {
+  padding-bottom: 2pt;
+  margin-bottom: 4pt;
+  border-bottom: .7pt solid #8e9aab;
+  color: #163d63;
+  font-size: 12pt;
+  break-after: avoid;
+}
+article { break-inside: avoid; }
+article + article { margin-top: 5pt; }
+.heading { display: flex; justify-content: space-between; gap: .8em; align-items: baseline; }
+h3 { font-size: 10.5pt; }
+h3 span { font-weight: 400; }
+.place, .date { font-size: 9pt; color: #46576a; }
+.date { white-space: nowrap; }
+p, li { margin-top: 1pt; }
+ul { padding-left: 1.4em; }
+@page {
+  size: letter;
+  margin: 12mm 14mm 14mm;
+  @bottom-right { content: counter(page) " / " counter(pages); font: 9pt Arial, sans-serif; color: #52617a; }
+}
+@media print {
+  html:lang(en) body { font-size: 9.6pt; line-height: 1.25; }
+  html:lang(en) .role, html:lang(en) h3 { font-size: 10pt; }
+  html:lang(zh-Hant) body { font-size: 9.75pt; line-height: 1.3; }
+  .next-page { break-before: page; }
+  .next-page section:first-child { margin-top: 0; }
+}
+@media screen {
+  body { background: #edf0f3; font-size: 1rem; line-height: 1.5; }
+  main { max-width: 56rem; margin: 2rem auto; padding: clamp(1.25rem, 5vw, 3.5rem); background: white; }
+  h1 { font-size: 2.1em; }
+  h2 { font-size: 1.3em; }
+  h3, .role { font-size: 1.05em; }
+  .role { text-wrap: balance; margin-bottom: .5em; }
+  header a { white-space: nowrap; }
+  .place, .date { font-size: .9em; }
+  section { margin-top: 1.6em; }
+  article + article { margin-top: 1em; }
+  a { text-decoration: underline; text-underline-offset: .16em; }
+}
+@media screen and (max-width: 44rem) {
+  main { margin: 0; }
+  h1 span, .heading, header a { display: block; margin: 0; }
+  .separator { display: none; }
+}

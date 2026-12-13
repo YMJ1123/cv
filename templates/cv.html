@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="{{ locale }}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="author" content="{{ names.en }}" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'" />
+  <title>{{ person.name }} | {{ current.title }} | {{ tr("CV", "履歷") }}</title>
+  <style>
+{% include "cv.css" %}
+  </style>
+</head>
+<body>
+{% macro bullets(items) %}
+  <ul>
+    {% for item in items %}
+    <li>{{ item }}</li>
+    {% endfor %}
+  </ul>
+{% endmacro %}
+{% macro section(title, entries) %}
+<section>
+  <h2>{{ title }}</h2>
+  {% for e in entries %}
+  <article>
+    <div class="heading">
+      <h3>
+        {% if e.url is defined %}<a href="{{ e.url }}">{{ e.title }}</a>
+        {% else %}{{ e.title }}
+        {% endif %}
+        {% if e.unit is defined %}<span> · {{ e.unit }}</span>{% endif %}
+        {% if e.organization is defined and e.location is not defined %}<span> · {{ e.organization }}</span>{% endif %}
+      </h3>
+      {% if e.period %}<span class="date">{{ e.period }}</span>{% endif %}
+    </div>
+    {% if e.location is defined %}<p class="place">{{ e.organization }} · {{ e.location }}</p>{% endif %}
+    {% if e.subtitle is defined %}<p>{{ e.subtitle }}</p>
+    {% elif e.summary is defined and e != current and e not in teaching %}<p>{{ e.summary }}</p>
+    {% endif %}
+    {% if e.bullets is defined %}{{ bullets(e.bullets) }}{% endif %}
+  </article>
+  {% endfor %}
+</section>
+{% endmacro %}
+<main>
+  <header>
+    <h1>{{ person.name }} <span>{{ tr(person.short_name, names.en) }} / {{ tr(names.zh, person.short_name) }}</span></h1>
+    <p class="role">{{ person.focus }}</p>
+    <p>
+      {% if private_phone %}
+      {{ person.location }}<span class="separator"> · </span>
+      <a href="tel:{{ private_phone }}">{{ private_phone }}</a><span class="separator"> · </span>
+      {% endif %}
+      <a href="mailto:{{ contact.email }}">{{ contact.email }}</a><span class="separator"> · </span>
+      <a href="{{ contact.linkedin.url }}">linkedin.com/in/{{ contact.linkedin.username }}</a><span class="separator"> · </span>
+      <a href="{{ contact.github.url }}">github.com/{{ contact.github.username }}</a>
+    </p>
+  </header>
+
+  {{ section(tr("Experience", "工作經歷"), experience) }}
+  {{ section(tr("Education", "學歷"), education) }}
+  {{ section(tr("Research", "研究經歷"), research) }}
+  <section>
+    <h2>{{ tr("Publications & presentations", "論文投稿與發表") }}</h2>
+    {% for publication in publications %}
+    <p><strong>{{ publication.work.title }}</strong> · {{ publication.venue }} · {{ publication.type }}</p>
+    {% endfor %}
+  </section>
+
+  <div class="next-page">
+    {{ section(tr("Teaching", "教學經歷"), teaching) }}
+    {{ section(tr("Projects", "專案"), projects) }}
+    <section>
+      <h2>{{ tr("Skills", "專業技能") }}</h2>
+      {% for skill in skills %}
+      <p><strong>{{ skill.label }}</strong> · {{ skill.details }}</p>
+      {% endfor %}
+    </section>
+    {{ section(tr("Certifications & awards", "證書與獎項"), awards) }}
+    <section>
+      <h2>{{ tr("Activities & interests", "課外活動與興趣") }}</h2>
+      {{ bullets(activities) }}
+    </section>
+  </div>
+</main>
+</body>
+</html>

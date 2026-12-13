@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="author" content="Ming-Ju Yang" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'" />
+  <title>Ming-Ju Yang | AI R&amp;D Engineer | CV</title>
+  <style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: #18263a;
+  font: 10pt/1.28 Arial, "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+html:lang(zh-Hant) body { font-family: "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif; }
+h1, h2, h3, p, ul { margin: 0; }
+h1 { font-size: 25pt; letter-spacing: -.025em; }
+h1 span { margin-left: .5em; color: #475a72; font-size: 12pt; font-weight: 400; letter-spacing: normal; }
+.role { font-size: 11pt; font-weight: 600; }
+a { color: #144e80; text-decoration: none; }
+section { margin-top: 9pt; }
+h2 {
+  padding-bottom: 2pt;
+  margin-bottom: 4pt;
+  border-bottom: .7pt solid #8e9aab;
+  color: #163d63;
+  font-size: 12pt;
+  break-after: avoid;
+}
+article { break-inside: avoid; }
+article + article { margin-top: 5pt; }
+.heading { display: flex; justify-content: space-between; gap: .8em; align-items: baseline; }
+h3 { font-size: 10.5pt; }
+h3 span { font-weight: 400; }
+.place, .date { font-size: 9pt; color: #46576a; }
+.date { white-space: nowrap; }
+p, li { margin-top: 1pt; }
+ul { padding-left: 1.4em; }
+@page {
+  size: letter;
+  margin: 12mm 14mm 14mm;
+  @bottom-right { content: counter(page) " / " counter(pages); font: 9pt Arial, sans-serif; color: #52617a; }
+}
+@media print {
+  html:lang(en) body { font-size: 9.6pt; line-height: 1.25; }
+  html:lang(en) .role, html:lang(en) h3 { font-size: 10pt; }
+  html:lang(zh-Hant) body { font-size: 9.75pt; line-height: 1.3; }
+  .next-page { break-before: page; }
+  .next-page section:first-child { margin-top: 0; }
+}
+@media screen {
+  body { background: #edf0f3; font-size: 1rem; line-height: 1.5; }
+  main { max-width: 56rem; margin: 2rem auto; padding: clamp(1.25rem, 5vw, 3.5rem); background: white; }
+  h1 { font-size: 2.1em; }
+  h2 { font-size: 1.3em; }
+  h3, .role { font-size: 1.05em; }
+  .role { text-wrap: balance; margin-bottom: .5em; }
+  header a { white-space: nowrap; }
+  .place, .date { font-size: .9em; }
+  section { margin-top: 1.6em; }
+  article + article { margin-top: 1em; }
+  a { text-decoration: underline; text-underline-offset: .16em; }
+}
+@media screen and (max-width: 44rem) {
+  main { margin: 0; }
+  h1 span, .heading, header a { display: block; margin: 0; }
+  .separator { display: none; }
+}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Ming-Ju Yang <span>Louis Yang / 楊明儒</span></h1>
+    <p class="role">AI/ML Systems · LLM Agent Engineering · Bioinformatics &amp; Genomic Transformers · Computer Vision</p>
+    <p>
+      <a href="mailto:ymj0983671795@gmail.com">ymj0983671795@gmail.com</a><span class="separator"> · </span>
+      <a href="https://www.linkedin.com/in/mingju-yang">linkedin.com/in/mingju-yang</a><span class="separator"> · </span>
+      <a href="https://github.com/YMJ1123">github.com/YMJ1123</a>
+    </p>
+  </header>
+
+  <section>
+  <h2>Experience</h2>
+  <article>
+    <div class="heading">
+      <h3>
+AI R&amp;D Engineer
+<span> · AI R&amp;D Center</span><span> · ASRock</span>      </h3>
+<span class="date">Current</span>    </div>
+  </article>
+  <article>
+    <div class="heading">
+      <h3>
+Software Engineer
+      </h3>
+<span class="date">Jan 2024 – Present</span>    </div>
+<p class="place">MISSMI Intelligence Co., Ltd. · Remote (Taipei, Taiwan)</p><p>Owned a production bioinformatics pipeline for national precision medicine programs.</p>
+  <ul>
+    <li>Built the Python pipeline for TPM arrays and WGS, handling 5+ cases/month (~NT$150K+ in monthly service value). Used Airflow for scheduling and monitoring with automated validation, retries, resumption and structured logs.</li>
+    <li>Converted PLINK data to normalized VCFs and annotated disease-specific variants against curated databases.</li>
+  </ul>
+  </article>
+  <article>
+    <div class="heading">
+      <h3>
+Innovation &amp; R&amp;D Intern Engineer
+      </h3>
+<span class="date">Jul 2024 – Sep 2024</span>    </div>
+<p class="place">ATEN International Co., Ltd. · New Taipei City, Taiwan</p><p>Developed computer vision preprocessing and internal AI prototypes for factory use.</p>
+  <ul>
+    <li>Built a Qt application that 10 operators used to collect data and train custom image recognition models on site.</li>
+    <li>Developed image deblurring and preprocessing pipelines in Python and OpenCV.</li>
+    <li>Prototyped an internal AI presentation assistant with UI/UX designers and product managers.</li>
+  </ul>
+  </article>
+</section>
+
+  <section>
+  <h2>Education</h2>
+  <article>
+    <div class="heading">
+      <h3>
+M.S. in Biomedical Electronics and Bioinformatics
+      </h3>
+<span class="date">Sep 2024 – Present</span>    </div>
+<p class="place">National Taiwan University, College of EECS · Taipei, Taiwan</p>  <ul>
+    <li>Thesis — KmerFormer. Research in metagenomics, deep learning, and foundation models.</li>
+    <li>Coursework — Applied Deep Learning (A+), Web Programming (A+), Embedded System Design (A+).</li>
+  </ul>
+  </article>
+  <article>
+    <div class="heading">
+      <h3>
+B.S. in Biomechatronics Engineering
+      </h3>
+<span class="date">Sep 2020 – Jun 2024</span>    </div>
+<p class="place">National Taiwan University · Taipei, Taiwan</p>  <ul>
+    <li>Coursework — Bioinformatics Algorithms (A-), Practical Data Structures and Algorithms (A-), Machine Learning (A-).</li>
+  </ul>
+  </article>
+</section>
+
+  <section>
+  <h2>Research</h2>
+  <article>
+    <div class="heading">
+      <h3>
+KmerFormer
+      </h3>
+<span class="date">Feb 2025 – Present</span>    </div>
+<p>Token-level genomic foundation model for metagenomic read classification</p>
+  <ul>
+    <li>Preserved the full sequence of token embeddings and learned attention pooling in place of mean pooling.</li>
+    <li>Fine-tuned a 500M-parameter foundation model with LoRA (1.1% trainable parameters), two-phase training, mixed precision, and reverse-complement test-time augmentation.</li>
+    <li>Ran 10+ ablation experiments across 120 genera and 1,535 species evaluating reverse-complement strategies, logit adjustment, class-aware sampling, and hierarchical genus/species classification.</li>
+  </ul>
+  </article>
+  <article>
+    <div class="heading">
+      <h3>
+Deep Learning for Species Identification: From Gut Microbes to Soil Ecosystems
+      </h3>
+<span class="date">Sep 2022 – Sep 2024</span>    </div>
+<p>NSTC undergraduate research using Transformers to classify gut and soil short reads by genus and species.</p>
+  <ul>
+    <li>Analyzed 558 fecal metagenomes from colorectal cancer, adenoma, and healthy cohorts. Identified differentially abundant taxa and benchmarked KNN, logistic regression, random forests, and XGBoost for disease classification.</li>
+    <li>Extended the framework to RefSoil (922 genomes), identified 90 differentially abundant genera, and evaluated soil health classification. Presented the findings at ISMAB 2024.</li>
+  </ul>
+  </article>
+</section>
+
+  <section>
+    <h2>Publications &amp; presentations</h2>
+    <p><strong>KmerFormer</strong> · Briefings in Bioinformatics · Manuscript submitted</p>
+    <p><strong>Deep Learning for Species Identification: From Gut Microbes to Soil Ecosystems</strong> · ISMAB 2024 · Poster presentation</p>
+  </section>
+
+  <div class="next-page">
+    <section>
+  <h2>Teaching</h2>
+  <article>
+    <div class="heading">
+      <h3>
+TechBio Teaching Assistant
+<span> · National Taiwan University</span>      </h3>
+    </div>
+  <ul>
+    <li>HW1 — Promoter prediction with k-mer features, CNNs and Nucleotide Transformer v2.</li>
+    <li>HW2 — Evaluation of protein–ligand docking.</li>
+  </ul>
+  </article>
+</section>
+
+    <section>
+  <h2>Projects</h2>
+  <article>
+    <div class="heading">
+      <h3>
+<a href="https://github.com/YMJ1123/ShoppingList-Discord-Bot">AI-Powered Discord ShoppingList Aggregator</a>
+      </h3>
+<span class="date">Oct 2025 – Present</span>    </div>
+<p>Built a Discord bot that consolidates Taobao and JD wishlists for group checkout.</p>
+  <ul>
+    <li>Combined 30+ items from 19 active users into shared orders, saving an estimated NT$1,300 in shipping.</li>
+    <li>Linked Discord webhooks, n8n and Google Sheets for an auditable wishlist and biweekly order summaries.</li>
+    <li>Used LLM agents to parse requests such as “@bot I want to buy 1 set of black slippers at [link]” into structured orders with validation and error handling.</li>
+  </ul>
+  </article>
+  <article>
+    <div class="heading">
+      <h3>
+<a href="https://github.com/YMJ1123/Smart-Security-Camera-Alert-System">Smart Security Camera Alert System</a>
+      </h3>
+<span class="date">Oct 2025 – Dec 2025</span>    </div>
+<p>Built an edge vision system on Raspberry Pi 5 for on-device person detection, tracking, and alerts.</p>
+  <ul>
+    <li>YOLO11n and PiCamera2 processed 320 × 320 frames at ~8–15 FPS on Raspberry Pi 5.</li>
+    <li>Stabilized pan–tilt tracking with PCA9685 PWM and a proportional controller (Kp=0.15) with a dead zone.</li>
+    <li>Debounced intrusion events (Tin=5, Tout=8) to reduce transient false triggers.</li>
+    <li>Logged events to CSV. The buzzer sounded 0.72 s after detection and 96% of snapshot emails arrived (48/50).</li>
+  </ul>
+  </article>
+  <article>
+    <div class="heading">
+      <h3>
+<a href="https://github.com/YMJ1123/fireflies_sync_demo">Fireflies Synchronization Simulation</a>
+      </h3>
+<span class="date">Jul 2025</span>    </div>
+<p>Simulated emergent synchronization with pulse-coupled oscillators and the Kuramoto model.</p>
+  <ul>
+    <li>Built interactive browser and notebook visualizations of synchronization dynamics.</li>
+  </ul>
+  </article>
+  <article>
+    <div class="heading">
+      <h3>
+<a href="https://github.com/YMJ1123/Team-14-Take-6-">Real-Time Multiplayer Web Game (Team-14-Take-6-)</a>
+      </h3>
+<span class="date">Apr 2025 – May 2025</span>    </div>
+<p>Developed a full-stack game with Django, React, WebSocket, and PostgreSQL.</p>
+  <ul>
+    <li>Designed REST APIs and synchronized real-time game state with Django Channels.</li>
+    <li>Implemented turn management, scoring, state transitions, and relational database schemas.</li>
+    <li>Managed player connections, disconnections, reconnections, and game cleanup.</li>
+  </ul>
+  </article>
+  <article>
+    <div class="heading">
+      <h3>
+<a href="https://youtu.be/70q32ctHWOQ">LLM-Based Generative Agents</a>
+      </h3>
+<span class="date">Mar 2024 – Jun 2024</span>    </div>
+<p>Built a modular, stateful multi-agent roleplay system with long-horizon memory to simulate human-like behavior.</p>
+  <ul>
+    <li>Implemented perception, memory streams, retrieval, planning, action, and reflection.</li>
+    <li>Used long-term memory for consistent behavior and improved prompt stability and output formatting.</li>
+  </ul>
+  </article>
+</section>
+
+    <section>
+      <h2>Skills</h2>
+      <p><strong>ML &amp; AI</strong> · PyTorch, Transformers, scikit-learn, XGBoost, LLMs, n8n, LoRA, MCP, agent skills and tool use</p>
+      <p><strong>Programming</strong> · C/C++, Python, Java, JavaScript</p>
+      <p><strong>Backend &amp; systems</strong> · Django, REST APIs, WebSocket, PostgreSQL</p>
+      <p><strong>Tooling</strong> · Docker, Git, Linux, LaTeX</p>
+      <p><strong>Computer vision</strong> · OpenCV</p>
+      <p><strong>Languages</strong> · Native Chinese, fluent English (TOEIC 910, TOEFL iBT 100)</p>
+    </section>
+    <section>
+  <h2>Certifications &amp; awards</h2>
+  <article>
+    <div class="heading">
+      <h3>
+TSMC Semiconductor Curriculum Certificate
+<span> · NTU &amp; TSMC</span>      </h3>
+<span class="date">Sep 2020 – Nov 2025</span>    </div>
+<p>Completed the joint curriculum in semiconductor manufacturing processes and device fundamentals.</p>
+  </article>
+  <article>
+    <div class="heading">
+      <h3>
+Taiwan Space Agency Special Award
+      </h3>
+<span class="date">Oct 2023</span>    </div>
+<p>Winner at the 2023 NASA International Space Apps Challenge.</p>
+  </article>
+</section>
+
+    <section>
+      <h2>Activities &amp; interests</h2>
+        <ul>
+    <li>Gym 2–3 times a week, occasional runs and basketball for discipline, consistency and stress management.</li>
+    <li>International Companion for Learning (ICL) — Connected rural children with international students for cultural exchange.</li>
+    <li>Interests — Scripted mystery games, singing, and football.</li>
+  </ul>
+
+    </section>
+  </div>
+</main>
+</body>
+</html>

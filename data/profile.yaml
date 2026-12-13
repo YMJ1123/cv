@@ -1,0 +1,244 @@
+# Translatable fields are pairs. Proper names, links, and ISO dates can be shared.
+person:
+  name: {en: Ming-Ju Yang, zh: 楊明儒}
+  short_name: Louis Yang
+  location: {en: "Taipei, Taiwan", zh: 台灣台北}
+  focus:
+    en: AI/ML Systems · LLM Agent Engineering · Bioinformatics & Genomic Transformers · Computer Vision
+    zh: AI 與機器學習系統 · 大型語言模型代理開發 · 生物資訊與基因體 Transformer · 電腦視覺
+  intro:
+    en: I build AI systems, from Transformers that classify DNA sequences to LLM agents that use tools and memory.
+    zh: 我開發 AI 系統，從能為 DNA 序列分類的 Transformer，到能使用工具與記憶的語言模型代理。
+contact:
+  email: ymj0983671795@gmail.com
+  github: {username: YMJ1123, url: "https://github.com/YMJ1123"}
+  linkedin: {username: mingju-yang, url: "https://www.linkedin.com/in/mingju-yang"}
+current_role: asrock
+experience:
+  - id: asrock
+    title: {en: AI R&D Engineer, zh: AI 研發工程師}
+    organization: {en: ASRock, zh: 華擎科技（ASRock）}
+    unit: {en: AI R&D Center, zh: AI 研發中心}
+    end: present
+    # [TODO] Add a verified impact metric when available.
+    short_title: {en: AI R&D at ASRock, zh: 華擎 AI 研發}
+    category: {en: Engineering, zh: 工程}
+    summary:
+      en: I work on AI and machine learning systems at ASRock’s AI R&D Center.
+      zh: 現任華擎科技 AI 研發中心工程師，專注於人工智慧與機器學習系統。
+  - id: missmi
+    title: {en: Software Engineer, zh: 軟體工程師}
+    organization: MISSMI Intelligence Co., Ltd.
+    location: {en: "Remote (Taipei, Taiwan)", zh: 遠端（台灣台北）}
+    start: 2024-01
+    end: present
+    summary:
+      en: Owned a production bioinformatics pipeline for national precision medicine programs.
+      zh: 負責國家精準醫療計畫正式上線的生物資訊分析流程。
+    bullets:
+      - en: Built the Python pipeline for TPM arrays and WGS, handling 5+ cases/month (~NT$150K+ in monthly service value). Used Airflow for scheduling and monitoring with automated validation, retries, resumption and structured logs.
+        zh: 以 Python 建置 TPM 晶片與全基因體定序（WGS）分析流程，透過 Airflow 排程與監控，整合自動驗證、重試、斷點續跑及結構化日誌。每月處理 5 件以上，每月服務價值約新台幣 15 萬元以上。
+      - en: Converted PLINK data to normalized VCFs and annotated disease-specific variants against curated databases.
+        zh: 將 PLINK 格式轉為標準化 VCF，並比對經整理的資料庫，註解疾病相關變異。
+  - id: aten
+    title: {en: Innovation & R&D Intern Engineer, zh: 創新研發實習工程師}
+    organization: {en: "ATEN International Co., Ltd.", zh: 宏正自動科技（ATEN）}
+    location: {en: "New Taipei City, Taiwan", zh: 台灣新北}
+    start: 2024-07
+    end: 2024-09
+    summary:
+      en: Developed computer vision preprocessing and internal AI prototypes for factory use.
+      zh: 為工廠應用開發電腦視覺前處理流程及內部 AI 工具原型。
+    bullets:
+      - en: Built a Qt application that 10 operators used to collect data and train custom image recognition models on site.
+        zh: 開發 Qt 應用程式，供 10 位作業員在現場收集資料並訓練客製化影像辨識模型。
+      - en: Developed image deblurring and preprocessing pipelines in Python and OpenCV.
+        zh: 使用 Python 與 OpenCV 建置影像去模糊與前處理流程。
+      - en: Prototyped an internal AI presentation assistant with UI/UX designers and product managers.
+        zh: 與 UI/UX 設計師及產品經理合作開發內部 AI 簡報助理原型。
+education:
+  - id: masters
+    title: {en: M.S. in Biomedical Electronics and Bioinformatics, zh: 生醫電子與資訊學碩士}
+    organization: {en: "National Taiwan University, College of EECS", zh: 國立臺灣大學電機資訊學院}
+    location: {en: "Taipei, Taiwan", zh: 台灣台北}
+    start: 2024-09
+    end: present
+    bullets:
+      - en: Thesis — KmerFormer. Research in metagenomics, deep learning, and foundation models.
+        zh: 碩士論文為 KmerFormer，研究方向涵蓋總體基因體學、深度學習與基礎模型。
+      - en: Coursework — Applied Deep Learning (A+), Web Programming (A+), Embedded System Design (A+).
+        zh: 修習應用深度學習（A+）、網路程式設計（A+）及嵌入式系統設計（A+）。
+  - id: bachelors
+    title: {en: B.S. in Biomechatronics Engineering, zh: 生物機電工程學士}
+    organization: {en: National Taiwan University, zh: 國立臺灣大學}
+    location: {en: "Taipei, Taiwan", zh: 台灣台北}
+    start: 2020-09
+    end: 2024-06
+    bullets:
+      - en: Coursework — Bioinformatics Algorithms (A-), Practical Data Structures and Algorithms (A-), Machine Learning (A-).
+        zh: 修習生物資訊演算法（A-）、實用資料結構與演算法（A-）及機器學習（A-）。
+research:
+  - id: kmerformer
+    title: KmerFormer
+    category: {en: Research, zh: 研究}
+    # [TODO] Add a verified classification score and benchmark when available.
+    subtitle:
+      en: Token-level genomic foundation model for metagenomic read classification
+      zh: 用於總體基因體讀序分類的詞元層級基因體基礎模型
+    start: 2025-02
+    end: present
+    summary:
+      en: A genomic Transformer that classifies short metagenomic reads across 1,535 species.
+      zh: 以基因體 Transformer 分類總體基因體短讀序，涵蓋 1,535 個物種。
+    bullets:
+      - en: Preserved the full sequence of token embeddings and learned attention pooling in place of mean pooling.
+        zh: 保留完整詞元嵌入序列，以可學習的注意力池化取代平均池化。
+      - en: Fine-tuned a 500M-parameter foundation model with LoRA (1.1% trainable parameters), two-phase training, mixed precision, and reverse-complement test-time augmentation.
+        zh: 使用 LoRA 微調 5 億參數的基礎模型（可訓練參數佔 1.1%），結合兩階段訓練、混合精度與測試階段的反向互補增強。
+      - en: Ran 10+ ablation experiments across 120 genera and 1,535 species evaluating reverse-complement strategies, logit adjustment, class-aware sampling, and hierarchical genus/species classification.
+        zh: 對 120 個屬、1,535 個種進行 10 次以上消融實驗，評估反向互補策略、logit 調整、依類別取樣與屬種階層分類。
+  - id: soil
+    title:
+      en: "Deep Learning for Species Identification: From Gut Microbes to Soil Ecosystems"
+      zh: 從腸道微生物到土壤生態系的深度學習物種辨識
+    start: 2022-09
+    end: 2024-09
+    summary:
+      en: NSTC undergraduate research using Transformers to classify gut and soil short reads by genus and species.
+      zh: 國科會大專學生研究計畫，以 Transformer 對腸道與土壤樣本的短讀序進行屬與種層級分類。
+    bullets:
+      - en: Analyzed 558 fecal metagenomes from colorectal cancer, adenoma, and healthy cohorts. Identified differentially abundant taxa and benchmarked KNN, logistic regression, random forests, and XGBoost for disease classification.
+        zh: 分析 558 件來自大腸直腸癌、腺瘤與健康族群的糞便總體基因體樣本，找出豐度有差異的分類群，並比較 KNN、邏輯斯迴歸、隨機森林與 XGBoost 的疾病分類表現。
+      - en: Extended the framework to RefSoil (922 genomes), identified 90 differentially abundant genera, and evaluated soil health classification. Presented the findings at ISMAB 2024.
+        zh: 將架構延伸至 RefSoil（922 個基因體），辨識出 90 個豐度有差異的屬，評估土壤健康分類，並於 ISMAB 2024 展示成果。
+publications:
+  - ref: kmerformer
+    venue: Briefings in Bioinformatics
+    type: {en: Manuscript submitted, zh: 論文已投稿}
+  - ref: soil
+    venue: ISMAB 2024
+    type: {en: Poster presentation, zh: 海報發表}
+teaching:
+  - id: techbio
+    title: {en: TechBio Teaching Assistant, zh: TechBio 課程助教}
+    short_title: {en: NTU TechBio TA, zh: 臺大 TechBio 助教}
+    organization: {en: National Taiwan University, zh: 國立臺灣大學}
+    category: {en: Teaching, zh: 教學}
+    # [TODO] Add a verified student count when available.
+    summary:
+      en: I helped students predict promoters in DNA sequences and evaluate protein–ligand docking.
+      zh: 協助兩項計算生物學作業教學，涵蓋啟動子預測與蛋白質－配體對接評估。
+    bullets:
+      - en: HW1 — Promoter prediction with k-mer features, CNNs and Nucleotide Transformer v2.
+        zh: HW1 以 k-mer 特徵、卷積神經網路（CNN）及 Nucleotide Transformer v2 預測啟動子。
+      - {en: HW2 — Evaluation of protein–ligand docking., zh: HW2 評估蛋白質－配體對接結果。}
+projects:
+  - id: wishlist
+    title: {en: AI-Powered Discord ShoppingList Aggregator, zh: AI 驅動的 Discord 購物清單整合機器人}
+    url: https://github.com/YMJ1123/ShoppingList-Discord-Bot
+    start: 2025-10
+    end: present
+    summary:
+      en: Built a Discord bot that consolidates Taobao and JD wishlists for group checkout.
+      zh: 開發 Discord 機器人，整合淘寶與京東願望清單以便團體合併下單。
+    bullets:
+      - en: Combined 30+ items from 19 active users into shared orders, saving an estimated NT$1,300 in shipping.
+        zh: 服務 19 位活躍使用者，彙整 30 多項商品，透過合併出貨估計節省約新台幣 1,300 元運費。
+      - en: Linked Discord webhooks, n8n and Google Sheets for an auditable wishlist and biweekly order summaries.
+        zh: 透過 n8n 串接 Discord webhook 與 Google 試算表，建立可追溯的共用清單與每兩週一次的訂單摘要。
+      - en: Used LLM agents to parse requests such as “@bot I want to buy 1 set of black slippers at [link]” into structured orders with validation and error handling.
+        zh: 以語言模型代理解析依連結購買黑色拖鞋等自然語言需求，並驗證結構化輸出及處理錯誤。
+  - id: camera
+    title: {en: Smart Security Camera Alert System, zh: 智慧攝影機警報系統}
+    url: https://github.com/YMJ1123/Smart-Security-Camera-Alert-System
+    start: 2025-10
+    end: 2025-12
+    summary:
+      en: Built an edge vision system on Raspberry Pi 5 for on-device person detection, tracking, and alerts.
+      zh: 在 Raspberry Pi 5 上建置邊緣視覺系統，在裝置端執行人員偵測、追蹤與警報。
+    bullets:
+      - en: YOLO11n and PiCamera2 processed 320 × 320 frames at ~8–15 FPS on Raspberry Pi 5.
+        zh: YOLO11n 搭配 PiCamera2 處理 320 × 320 影格，在 Raspberry Pi 5 上達到約 8–15 FPS。
+      - en: Stabilized pan–tilt tracking with PCA9685 PWM and a proportional controller (Kp=0.15) with a dead zone.
+        zh: 以 PCA9685 PWM 驅動雲台追蹤，搭配比例控制器（Kp=0.15）及死區以穩定運動。
+      - en: Debounced intrusion events (Tin=5, Tout=8) to reduce transient false triggers.
+        zh: 對入侵事件去彈跳（Tin=5、Tout=8），減少短暫誤觸發。
+      - en: Logged events to CSV. The buzzer sounded 0.72 s after detection and 96% of snapshot emails arrived (48/50).
+        zh: 記錄 CSV 日誌並以蜂鳴器及電子郵件快照告警。偵測至警報耗時 0.72 秒，郵件成功率為 96%（48/50）。
+  - id: fireflies
+    title: {en: Fireflies Synchronization Simulation, zh: 螢火蟲同步模擬}
+    url: https://github.com/YMJ1123/fireflies_sync_demo
+    date: 2025-07
+    summary:
+      en: Simulated emergent synchronization with pulse-coupled oscillators and the Kuramoto model.
+      zh: 使用脈衝耦合振盪器與 Kuramoto 模型模擬自發同步現象。
+    bullets:
+      - en: Built interactive browser and notebook visualizations of synchronization dynamics.
+        zh: 建立可於瀏覽器與互動式筆記本操作的同步動力學視覺化工具。
+  - id: take6
+    title: {en: Real-Time Multiplayer Web Game (Team-14-Take-6-), zh: 即時多人網頁遊戲（Team-14-Take-6-）}
+    url: https://github.com/YMJ1123/Team-14-Take-6-
+    start: 2025-04
+    end: 2025-05
+    summary:
+      en: Developed a full-stack game with Django, React, WebSocket, and PostgreSQL.
+      zh: 以 Django、React、WebSocket 與 PostgreSQL 開發全端遊戲。
+    bullets:
+      - en: Designed REST APIs and synchronized real-time game state with Django Channels.
+        zh: 設計 REST API，並以 Django Channels 即時同步遊戲狀態。
+      - en: Implemented turn management, scoring, state transitions, and relational database schemas.
+        zh: 實作回合管理、計分、狀態轉換與關聯式資料庫結構。
+      - en: Managed player connections, disconnections, reconnections, and game cleanup.
+        zh: 管理玩家連線、離線、重連與遊戲清理流程。
+  - id: agents
+    title: {en: LLM-Based Generative Agents, zh: 基於大型語言模型的生成式代理}
+    url: https://youtu.be/70q32ctHWOQ
+    start: 2024-03
+    end: 2024-06
+    summary:
+      en: Built a modular, stateful multi-agent roleplay system with long-horizon memory to simulate human-like behavior.
+      zh: 開發具長期記憶、可保存狀態的模組化多代理角色扮演系統，以模擬人類行為。
+    bullets:
+      - en: Implemented perception, memory streams, retrieval, planning, action, and reflection.
+        zh: 實作感知、記憶流、檢索、規劃、行動與反思模組。
+      - en: Used long-term memory for consistent behavior and improved prompt stability and output formatting.
+        zh: 透過長期記憶維持長時間模擬的行為一致性，並改善提示詞穩定度與輸出格式以提升執行可靠性。
+skills:
+  - label: {en: ML & AI, zh: 機器學習與 AI}
+    details:
+      en: PyTorch, Transformers, scikit-learn, XGBoost, LLMs, n8n, LoRA, MCP, agent skills and tool use
+      zh: PyTorch、Transformers、scikit-learn、XGBoost、LLM、n8n、LoRA、MCP、代理技能與工具使用
+  - label: {en: Programming, zh: 程式語言}
+    details: C/C++, Python, Java, JavaScript
+  - label: {en: Backend & systems, zh: 後端與系統}
+    details: Django, REST APIs, WebSocket, PostgreSQL
+  - label: {en: Tooling, zh: 開發工具}
+    details: Docker, Git, Linux, LaTeX
+  - label: {en: Computer vision, zh: 電腦視覺}
+    details: OpenCV
+  - label: {en: Languages, zh: 語言}
+    details:
+      en: Native Chinese, fluent English (TOEIC 910, TOEFL iBT 100)
+      zh: 中文為母語，英文流利（TOEIC 910、TOEFL iBT 100）
+awards:
+  - id: tsmc
+    title: {en: TSMC Semiconductor Curriculum Certificate, zh: 台積電半導體學程證書}
+    organization: {en: NTU & TSMC, zh: 國立臺灣大學與台積電}
+    start: 2020-09
+    end: 2025-11
+    summary:
+      en: Completed the joint curriculum in semiconductor manufacturing processes and device fundamentals.
+      zh: 完成半導體製程與元件基礎的聯合學程。
+  - id: spaceapps
+    title: {en: Taiwan Space Agency Special Award, zh: 國家太空中心特別獎}
+    date: 2023-10
+    summary:
+      en: Winner at the 2023 NASA International Space Apps Challenge.
+      zh: 於 2023 NASA 黑客松（International Space Apps Challenge）獲獎。
+activities:
+  - en: Gym 2–3 times a week, occasional runs and basketball for discipline, consistency and stress management.
+    zh: 健身與運動：每週健身 2 至 3 次，偶爾跑步、打籃球，培養自律與持續力並調適壓力。
+  - en: International Companion for Learning (ICL) — Connected rural children with international students for cultural exchange.
+    zh: 國際學伴計畫（ICL）：與國際學生合作，透過文化交流陪伴偏鄉學童。
+  - {en: "Interests — Scripted mystery games, singing, and football.", zh: 興趣包括劇本殺、唱歌與足球。}
+featured: [kmerformer, asrock, techbio]
