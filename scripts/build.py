@@ -10,8 +10,10 @@ import tempfile
 import xml.etree.ElementTree as ET
 from urllib.parse import urljoin
 
+import pikepdf
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
@@ -109,18 +111,23 @@ def render(chrome, html, output, *options):
 def print_pdf(chrome, html):
     pdf = html.with_suffix(".pdf")
     render(chrome, html, pdf, "--no-pdf-header-footer", f"--print-to-pdf={pdf}")
-    # Omit volatile Chromium timestamps without shifting the PDF's byte offsets.
-    raw = pdf.read_bytes()
-    header, sep, body = raw.partition(b"endobj")
-    header = re.sub(rb"/(?:CreationDate|ModDate) \(D:[^)]*\)",
-                    lambda match: b" " * len(match[0]), header)
-    pdf.write_bytes(header + sep + body)
-    if not raw.startswith(b"%PDF-") or not raw.rstrip().endswith(b"%%EOF"):
-        raise ValueError(f"Incomplete PDF: {pdf.name}")
-    subprocess.run(["pdfinfo", str(pdf)], stdout=subprocess.DEVNULL, check=True)
-    text = subprocess.check_output(["pdftotext", str(pdf), "-"], text=True)
+
+    def contents():
+        return (subprocess.check_output(["pdftotext", "-layout", str(pdf), "-"], text=True),
+                subprocess.check_output(["pdfinfo", "-url", str(pdf)], text=True))
+
+    text, links = contents()
     if not text.strip() or "\ufffd" in text:
         raise ValueError(f"Invalid text layer: {pdf.name}")
+    # Pack Chromium's many small CJK font objects without changing the glyphs.
+    with pikepdf.open(pdf, allow_overwriting_input=True) as doc:
+        for key in ("/CreationDate", "/ModDate"):
+            if key in doc.docinfo:
+                del doc.docinfo[key]
+        doc.save(pdf, deterministic_id=True, recompress_flate=True,
+                 object_stream_mode=pikepdf.ObjectStreamMode.generate)
+    if contents() != (text, links):
+        raise ValueError(f"Compression changed PDF text or links: {pdf.name}")
 
 
 def page_urls(base, pages):
@@ -163,20 +170,38 @@ def page_context(data, is_study):
                 description=description, share=image, schema=schema)
 
 
-def build_pages(chrome, env, stage, data):
+def build_skyline(assets):
+    assets.mkdir(parents=True)
+    original = SITE / "assets/taipei.webp"
+    sources = []
+    with Image.open(original) as image:
+        for width in (480, 840, 1200):
+            target = assets / f"taipei-{width}.webp"
+            height = round(image.height * width / image.width)
+            image.resize((width, height), Image.Resampling.LANCZOS).save(target, quality=90, method=6)
+            sources.append(f"assets/{target.name} {width}w")
+        sources.append(f"assets/{original.name} {image.width}w")
+    return ", ".join(sources)
+
+
+def build_pages(chrome, env, stage, data, skyline):
     lang = data["lang"]
     site = stage / "site"
-    (site / "assets").mkdir(parents=True, exist_ok=True)
     for is_study, template in ((False, "site.html"), (True, "kmerformer.html")):
         page = page_context(data, is_study)
         target = site / page["pages"][lang]
-        target.write_text(env.get_template(template).render(page), encoding="utf-8")
+        target.write_text(env.get_template(template).render(page, skyline=skyline), encoding="utf-8")
         preview = stage / "share.html"
         preview.write_text(env.get_template("share.html").render(
             page, assets=(SITE / "assets").as_uri()), encoding="utf-8")
         image = site / page["share"]
         render(chrome, preview, image, "--hide-scrollbars", "--window-size=1200,630",
                "--force-device-scale-factor=1", f"--screenshot={image}")
+        # The illustrations and text use a limited palette. Keep PNG support
+        # and the full card dimensions while reducing the transfer size.
+        with Image.open(image) as card:
+            palette = card.convert("RGB").quantize(colors=256)
+        palette.save(image, optimize=True)
 
 
 def sitemap(base, target):
@@ -206,6 +231,8 @@ def build(private=False):
     # Only replace generated files once both language builds have succeeded.
     with tempfile.TemporaryDirectory() as folder:
         stage = Path(folder)
+        if not private:
+            skyline = build_skyline(stage / "site/assets")
         for lang in PAGES:
             data = context(profile, lang)
             html = stage / f"{CV[lang]}.html"
@@ -213,7 +240,7 @@ def build(private=False):
                             encoding="utf-8")
             print_pdf(chrome, html)
             if not private:
-                build_pages(chrome, env, stage, data)
+                build_pages(chrome, env, stage, data, skyline)
                 (stage / "site/cv").mkdir(exist_ok=True)
                 shutil.copyfile(html.with_suffix(".pdf"), stage / "site/cv" / f"{CV[lang]}.pdf")
         if not private:

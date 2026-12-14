@@ -9,6 +9,7 @@ from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 
 import yaml
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
@@ -76,6 +77,19 @@ def check_profile_sections(doc, profile, lang):
         assert article.findtext("h3") == localized(award["title"])
         assert localized(award["summary"]) in "".join(article.itertext())
         assert article.findtext("p[@class='period']")
+
+
+def check_skyline(doc):
+    hero = doc.find(".//img[@src='assets/taipei.webp']")
+    assert hero.get("fetchpriority") == "high" and hero.get("sizes")
+    widths = []
+    for candidate in hero.get("srcset").split(","):
+        name, descriptor = candidate.split()
+        with Image.open(SITE / name) as image:
+            assert image.format == "WEBP" and descriptor == f"{image.width}w"
+            assert abs(image.height - image.width * int(hero.get("height")) / int(hero.get("width"))) < 1
+            widths.append(image.width)
+    assert widths == sorted(set(widths)) and widths[0] <= 580 and widths[-1] == int(hero.get("width"))
 
 
 def check_pdf(path, phrases, contacts):
@@ -155,6 +169,7 @@ def test_build():
         check_pdf(DIST / f"{stem}.pdf", phrases, contacts)
         case = check_html(SITE / RESEARCH[lang], locale)
         check_profile_sections(site, profile, lang)
+        check_skyline(site)
         check_metadata(site, locale, home_urls[locale], home_urls, base, "ProfilePage")
         check_metadata(case, locale, case_urls[locale], case_urls, base, "WebPage")
         assert site.find(".//img[@src='" + web["portrait"] + "']") is not None

@@ -38,7 +38,7 @@ This writes only to `dist/private/` and leaves the public CVs and site unchanged
 
 ## First-time setup
 
-Use Python 3.10 or later with PyYAML and Jinja2. This machine already has them. In a fresh Python environment, run
+Use Python 3.10 or later. The build uses PyYAML and Jinja2 for the pages, Pillow for responsive WebP files and indexed PNGs, and pikepdf for lossless PDF compression. In a fresh Python environment, run
 
 ```sh
 python3 -m venv .venv
@@ -55,7 +55,7 @@ export CHROME=/absolute/path/to/chromium
 python3 scripts/build.py
 ```
 
-Chromium prints the same self-contained HTML that opens in a browser, using US Letter paper. On Linux hosts that report no usable Chromium sandbox, the builder retries with `--no-sandbox` for the trusted local CV and social card templates. Both disable scripts and network access through a content security policy. Use the same browser and fonts for identical pagination. The tested setup uses Python 3.12, Chromium 156, Liberation Sans and Noto Sans CJK TC.
+Chromium prints the same self-contained HTML that opens in a browser, using US Letter paper. The builder packs small PDF objects into compressed streams and verifies that Poppler extracts identical text and link destinations before and after compression. On Linux hosts that report no usable Chromium sandbox, the builder retries with `--no-sandbox` for the trusted local templates. These disable scripts and network access through a content security policy. Use the same browser and fonts for identical pagination. The tested setup uses Python 3.12, Chromium 160, Liberation Sans and Noto Sans CJK TC.
 
 ## Editing and publishing
 
@@ -68,7 +68,7 @@ Chromium prints the same self-contained HTML that opens in a browser, using US L
 | [templates/base.html](templates/base.html) and [icons.html](templates/icons.html) | Navigation, metadata, footer and inline icons. |
 | [templates/site.html](templates/site.html) and [demos.html](templates/demos.html) | Homepage, portrait, demos and project list. |
 | [templates/kmerformer.html](templates/kmerformer.html) and [share.html](templates/share.html) | Research page and social card layouts. |
-| [site/assets/](site/assets/) | CSS, JavaScript, portrait, mark and illustrations. The four PNG social cards are generated. See the [illustration prompts](docs/illustrations.md). |
+| [site/assets/](site/assets/) | CSS, JavaScript, portrait, mark and illustrations. The build generates the four PNG social cards and smaller WebPs from the original `taipei.webp`. See the [illustration prompts](docs/illustrations.md). |
 | [dist/](dist/) | Generated `MingJu-Yang-CV-EN` and `MingJu-Yang-CV-ZH` files in HTML and PDF. |
 | [site/](site/) | Generated homepages, research pages, `sitemap.xml` and matching PDFs under `cv/`, alongside the assets. Deploy this directory as the site root. |
 
