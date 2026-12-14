@@ -191,10 +191,10 @@ h1 {
 #skills dl > div { display: grid; grid-template-columns: 30% 1fr; gap: 4px 16px; }
 #skills dl > div + div { margin-top: 14px; border-top: 1px solid var(--rule); padding-top: 14px; }
 #skills dt { font-weight: 600; color: var(--ink); }
-summary { display: inline-flex; align-items: center; gap: .4em; cursor: pointer; font-size: .91rem; color: var(--link); margin-top: .5em; }
+summary { display: inline-flex; align-items: center; gap: .4em; padding-right: .3em; cursor: pointer; font-size: .91rem; color: var(--link); margin-top: .5em; }
 summary::-webkit-details-marker { display: none; }
 .plus { width: 1.1em; height: 1.1em; }
-details[open] .plus { transform: rotate(45deg); }
+details[open] > summary .plus { transform: rotate(45deg); }
 ul { padding-left: 1.1em; }
 li + li { margin-top: .6em; }
 li::marker { color: var(--accent); }

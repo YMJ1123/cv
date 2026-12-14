@@ -19,7 +19,8 @@ LANGUAGES = {"en": ("index.html", "en"), "zh": ("zh.html", "zh-Hant")}
 
 
 def check_public(text, path):
-    assert not re.search(r"\[TODO\]|\.private/|dist/private/|\btelephone\b|\bhomeAddress\b", text, re.I), path
+    private = r"\[TODO\]|\.private/|dist/private/|\b(telephone|homeAddress|streetAddress)\b"
+    assert not re.search(private, text, re.I), path
     # The contact email itself contains digits. Check for separate phone numbers
     # and hidden call links without embedding a private number in the tests.
     text = re.sub(r"[\w.+-]+@[\w.-]+", "", text)
@@ -167,6 +168,7 @@ def test_build():
         assert (ROOT / file).read_bytes() == data, f"Unexpected change to {file}"
 
     downloads = {f"MingJu-Yang-CV-{lang.upper()}.pdf" for lang in LANGUAGES}
+    assert set(SITE.rglob("*.pdf")) == {SITE / "cv" / name for name in downloads}
     web = profile["website"]
     base = web["base_url"]
     home_urls = {"en": base, "zh-Hant": base + LANGUAGES["zh"][0]}
@@ -189,6 +191,9 @@ def test_build():
         phrases = [profile["person"]["name"][lang], profile["contact"]["email"],
                    "ASRock", "KmerFormer", "Nucleotide Transformer v2", "1,535",
                    profile["publications"][0]["venue"], profile["publications"][0]["type"][lang]]
+        for entry in profile["skills"] + profile["awards"]:
+            label = entry.get("label") or entry["title"]
+            phrases.append(label[lang] if isinstance(label, dict) else label)
         for doc in (cv, site):
             text = "".join(doc.itertext())
             for phrase in phrases:
@@ -225,6 +230,7 @@ def test_build():
                     scripts.add(SITE / tag.get("src"))
     assert scripts, "No site script found"
     for path in SITE.rglob("*"):
+        assert not path.is_symlink() and path.name not in {".private", "private"}, path
         if path.is_file() and path.suffix in {".js", ".svg", ".css", ".xml", ".txt"}:
             check_public(path.read_text(encoding="utf-8"), path)
     for script in scripts:
