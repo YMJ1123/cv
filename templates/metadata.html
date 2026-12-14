@@ -1,0 +1,31 @@
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="author" content="{{ names.en }}" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fcfbf7" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c1929" />
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description }}" />
+  <link rel="icon" href="{{ root_path | default('') }}assets/mark.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="{{ root_path | default('') }}assets/apple-touch-icon.png" sizes="180x180" />
+  <meta property="og:site_name" content="{{ names.en }} · {{ names.zh }}" />
+  <meta property="og:type" content="{{ og_type }}" />
+  <meta property="og:title" content="{{ title }}" />
+  <meta property="og:description" content="{{ description }}" />
+  <meta property="og:url" content="{{ page_url }}" />
+  <meta property="og:locale" content="{{ tr('en_US', 'zh_TW') }}" />
+  <meta property="og:locale:alternate" content="{{ tr('zh_TW', 'en_US') }}" />
+  <meta property="og:image" content="{{ website.base_url }}{{ share }}" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  {% if is_study %}
+  {% set image_alt = person.name ~ ' · ' ~ study.work.title ~ ' — ' ~ tr('Short DNA read classification, illustrated with a DNA helix', '短讀序分類研究，配有 DNA 雙股螺旋插圖') %}
+  {% else %}
+  {% set image_alt = person.name ~ ' · ' ~ current.title ~ ' · ' ~ current.organization ~ ' — ' ~ tr('Taipei skyline with Taipei 101', '台北天際線與台北 101') %}
+  {% endif %}
+  <meta property="og:image:alt" content="{{ image_alt }}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{ title }}" />
+  <meta name="twitter:description" content="{{ description }}" />
+  <meta name="twitter:image" content="{{ website.base_url }}{{ share }}" />
+  <meta name="twitter:image:alt" content="{{ image_alt }}" />

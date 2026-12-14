@@ -8,7 +8,7 @@ import shutil
 import subprocess
 import tempfile
 import xml.etree.ElementTree as ET
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 
 import pikepdf
 import yaml
@@ -101,7 +101,7 @@ def render(chrome, html, output, *options):
            f"--user-data-dir={html.parent / 'browser'}", *options, html.as_uri()]
     result = subprocess.run(cmd, capture_output=True, timeout=60)
     # Some Linux hosts disable user namespaces for Playwright's headless shell.
-    # Both templates are local, script-free and use CSP to block network access.
+    # Rendered templates are local, script-free and use CSP to block network access.
     if b"No usable sandbox!" in result.stderr or b"Running as root without" in result.stderr:
         result = subprocess.run([chrome, "--no-sandbox", *cmd[1:]], capture_output=True, timeout=60)
     if result.returncode or not output.is_file():
@@ -167,6 +167,7 @@ def page_context(data, is_study):
         "description": description, "mainEntity": entity, "image": base + image,
     }
     return dict(**data, pages=pages, urls=urls, is_study=is_study, title=title,
+                page_url=urls[lang], og_type="website" if is_study else "profile",
                 description=description, share=image, schema=schema)
 
 
@@ -191,6 +192,11 @@ def build_pages(chrome, env, stage, data, skyline):
         page = page_context(data, is_study)
         target = site / page["pages"][lang]
         target.write_text(env.get_template(template).render(page, skyline=skyline), encoding="utf-8")
+        if not is_study and lang == "en":
+            # Pages can serve this file at arbitrary depths below the project root.
+            root_path = urlsplit(data["website"]["base_url"]).path
+            (site / "404.html").write_text(env.get_template("404.html").render(
+                page, root_path=root_path), encoding="utf-8")
         preview = stage / "share.html"
         preview.write_text(env.get_template("share.html").render(
             page, assets=(SITE / "assets").as_uri()), encoding="utf-8")
@@ -204,13 +210,23 @@ def build_pages(chrome, env, stage, data, skyline):
         palette.save(image, optimize=True)
 
 
-def sitemap(base, target):
+def build_site_files(chrome, env, stage, base):
+    site = stage / "site"
+    preview = stage / "touch-icon.html"
+    preview.write_text(env.get_template("touch-icon.html").render(
+        mark=(SITE / "assets/mark.svg").as_uri()), encoding="utf-8")
+    icon = site / "assets/apple-touch-icon.png"
+    render(chrome, preview, icon, "--hide-scrollbars", "--window-size=180,180",
+           "--force-device-scale-factor=1", f"--screenshot={icon}")
+
+    (site / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n", encoding="utf-8")
     root = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     for pages in (PAGES, STUDIES):
         for url in page_urls(base, pages).values():
             ET.SubElement(ET.SubElement(root, "url"), "loc").text = url
     ET.indent(root)
-    ET.ElementTree(root).write(target, encoding="utf-8", xml_declaration=True)
+    ET.ElementTree(root).write(site / "sitemap.xml", encoding="utf-8", xml_declaration=True)
 
 
 def build(private=False):
@@ -244,7 +260,7 @@ def build(private=False):
                 (stage / "site/cv").mkdir(exist_ok=True)
                 shutil.copyfile(html.with_suffix(".pdf"), stage / "site/cv" / f"{CV[lang]}.pdf")
         if not private:
-            sitemap(profile["website"]["base_url"], stage / "site/sitemap.xml")
+            build_site_files(chrome, env, stage, profile["website"]["base_url"])
 
         output.mkdir(parents=True, exist_ok=True, mode=0o700 if private else 0o755)
         for lang in PAGES:

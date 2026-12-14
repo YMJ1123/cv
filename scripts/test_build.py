@@ -27,7 +27,7 @@ def check_public(text, path):
     assert not re.search(r"tel:|" + phone, text, re.I), f"Phone contact exposed in {path}"
 
 
-def check_html(path, locale):
+def check_html(path, locale, root_path=None):
     source = path.read_text(encoding="utf-8")
     check_public(source, path)
     assert source.startswith("<!doctype html>"), path
@@ -55,7 +55,11 @@ def check_html(path, locale):
             if url.scheme:
                 assert url.scheme in {"https", "mailto"}, url
             elif url.path:
-                target = path.parent / url.path
+                if url.path.startswith("/"):
+                    assert root_path and url.path.startswith(root_path), url
+                    target = SITE / url.path.removeprefix(root_path)
+                else:
+                    target = path.parent / url.path
                 assert target.is_file() and target.stat().st_size, target
                 if url.fragment:
                     assert f'id="{url.fragment}"' in target.read_text(encoding="utf-8"), url
@@ -109,22 +113,38 @@ def check_pdf(path, phrases, contacts):
     print(f"Verified {path.name} ({pages} pages, {len(raw):,} bytes)")
 
 
+def check_sharing(doc, locale, page_url, base):
+    head = doc.find("head")
+    colors = {m.get("media"): m.get("content") for m in head.findall("meta[@name='theme-color']")}
+    assert colors == {"(prefers-color-scheme: light)": "#fcfbf7", "(prefers-color-scheme: dark)": "#0c1929"}
+    assert head.find("link[@rel='apple-touch-icon']").get("href").endswith("assets/apple-touch-icon.png")
+    meta = {m.get("property") or m.get("name"): m.get("content") for m in head.iter("meta")}
+    assert meta["og:site_name"] and meta["og:url"] == page_url
+    assert meta["og:locale"] == ("en_US" if locale == "en" else "zh_TW")
+    assert meta["og:locale:alternate"] == ("zh_TW" if locale == "en" else "en_US")
+    assert meta["og:title"] == head.findtext("title") == meta["twitter:title"]
+    assert meta["description"] == meta["og:description"] == meta["twitter:description"]
+    assert meta["twitter:card"] == "summary_large_image"
+    assert meta["og:image:alt"] and meta["twitter:image:alt"] == meta["og:image:alt"]
+    assert (meta["og:image:width"], meta["og:image:height"]) == ("1200", "630")
+    assert meta["og:image:type"] == "image/png"
+    image = meta["og:image"]
+    assert image.startswith(base + "assets/") and image == meta["twitter:image"]
+    png = (SITE / image.removeprefix(base)).read_bytes()
+    assert png[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II", png[16:24]) == (1200, 630)
+    return meta
+
+
 def check_metadata(doc, locale, canonical, urls, base, kind):
     head = doc.find("head")
     assert head.find("link[@rel='canonical']").get("href") == canonical
     alternates = {a.get("hreflang"): a.get("href") for a in head.findall("link[@rel='alternate']")}
     assert alternates == {**urls, "x-default": urls["en"]}
-    meta = {m.get("property") or m.get("name"): m.get("content") for m in head.iter("meta")}
-    assert meta["og:url"] == canonical and meta["description"] == meta["og:description"]
-    assert meta["og:title"] == head.findtext("title")
-    assert meta["twitter:card"] == "summary_large_image"
-    image = meta["og:image"]
-    assert image.startswith(base + "assets/") and image == meta["twitter:image"]
-    png = (SITE / image.removeprefix(base)).read_bytes()
-    assert png[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II", png[16:24]) == (1200, 630)
+    meta = check_sharing(doc, locale, canonical, base)
+    assert meta["og:type"] == ("profile" if kind == "ProfilePage" else "website")
     schema = json.loads(head.findtext("script[@type='application/ld+json']"))
     assert schema["@type"] == kind and schema["inLanguage"] == locale
-    assert schema["url"] == canonical and schema["image"] == image
+    assert schema["url"] == canonical and schema["image"] == meta["og:image"]
     person = schema["mainEntity"] if kind == "ProfilePage" else schema["mainEntity"]["creator"]
     assert person["@type"] == "Person"
     assert meta["author"] in [person["name"], *person["alternateName"]]
@@ -153,6 +173,14 @@ def test_build():
     case_urls = {LANGUAGES[key][1]: base + filename for key, filename in RESEARCH.items()}
     sitemap = ET.parse(SITE / "sitemap.xml")
     assert {loc.text for loc in sitemap.iterfind(".//{*}loc")} == set(home_urls.values()) | set(case_urls.values())
+    robots = (SITE / "robots.txt").read_text(encoding="utf-8").splitlines()
+    assert [line for line in robots if line] == ["User-agent: *", "Allow: /", f"Sitemap: {base}sitemap.xml"]
+    missing = check_html(SITE / "404.html", "en", urlsplit(base).path)
+    assert check_sharing(missing, "en", base + "404.html", base)["robots"] == "noindex"
+    assert {a.get("hreflang"): a.get("href") for a in missing.iter("a")} == home_urls
+    with Image.open(SITE / "assets/apple-touch-icon.png") as icon:
+        assert icon.format == "PNG" and icon.size == (180, 180)
+        assert icon.getcolors(maxcolors=1) is None, "Blank touch icon"
     scripts = set()
     for lang, (filename, locale) in LANGUAGES.items():
         stem = f"MingJu-Yang-CV-{lang.upper()}"

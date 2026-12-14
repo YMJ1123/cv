@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  {% set title = "Page not found · 找不到頁面 · " ~ names.en %}
+  {% set description = "Return to " ~ names.en ~ "’s portfolio. 回到" ~ names.zh ~ "的作品集。" %}
+  {% set page_url = website.base_url ~ '404.html' %}
+  {% set og_type = 'website' %}
+  {% include "metadata.html" %}
+  <meta name="robots" content="noindex" />
+  <style>
+    :root { color-scheme: light; --paper: #fcfbf7; --ink: #10253f; --link: #b33a17; }
+    @media (prefers-color-scheme: dark) {
+      :root { color-scheme: dark; --paper: #0c1929; --ink: #f6f5ee; --link: #ff9870; }
+    }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 Arial, "Noto Sans CJK TC", sans-serif; }
+    main { margin: auto; width: min(88%, 42rem); padding-block: 16vh; }
+    .number { font: 1rem monospace; color: var(--link); letter-spacing: .12em; }
+    h1 { font: 500 clamp(2.1rem, 6vw, 4.5rem)/1.2 "Times New Roman", "Noto Serif CJK TC", serif; letter-spacing: -.035em; }
+    span { display: block; }
+    nav { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 2rem; }
+    a { padding: 11px 18px; color: var(--ink); border: 1px solid; border-radius: 8px; text-decoration: none; }
+    a:hover { background: var(--ink); color: var(--paper); }
+    a:focus-visible { outline: 3px solid var(--link); outline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="number">404</p>
+    <h1>Page not found<span lang="zh-Hant">找不到這個頁面</span></h1>
+    <p>Try starting from {{ names.en }}’s portfolio.</p>
+    <p lang="zh-Hant">請回到{{ names.zh }}的作品集，重新選擇想看的內容。</p>
+    <nav aria-label="Portfolio">
+      <a href="{{ urls.en }}" hreflang="en">English home</a>
+      <a href="{{ urls.zh }}" lang="zh-Hant" hreflang="zh-Hant">繁中首頁</a>
+    </nav>
+  </main>
+</body>
+</html>

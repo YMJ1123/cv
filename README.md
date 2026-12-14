@@ -65,12 +65,12 @@ Chromium prints the same self-contained HTML that opens in a browser, using US L
 | --- | --- |
 | [data/profile.yaml](data/profile.yaml) | Edit names, dates, roles, publications, links, projects, skills and awards here. |
 | [templates/cv.html](templates/cv.html) and [cv.css](templates/cv.css) | Single-column CV and print styles. Teaching starts on a new page. |
-| [templates/base.html](templates/base.html) and [icons.html](templates/icons.html) | Navigation, metadata, footer and inline icons. |
+| [templates/base.html](templates/base.html), [metadata.html](templates/metadata.html) and [icons.html](templates/icons.html) | Navigation, social metadata, footer and inline icons. |
 | [templates/site.html](templates/site.html) and [demos.html](templates/demos.html) | Homepage, portrait, demos and project list. |
 | [templates/kmerformer.html](templates/kmerformer.html) and [share.html](templates/share.html) | Research page and social card layouts. |
 | [site/assets/](site/assets/) | CSS, JavaScript, portrait, mark and illustrations. The build generates the four PNG social cards and smaller WebPs from the original `taipei.webp`. See the [illustration prompts](docs/illustrations.md). |
 | [dist/](dist/) | Generated `MingJu-Yang-CV-EN` and `MingJu-Yang-CV-ZH` files in HTML and PDF. |
-| [site/](site/) | Generated homepages, research pages, `sitemap.xml` and matching PDFs under `cv/`, alongside the assets. Deploy this directory as the site root. |
+| [site/](site/) | Generated homepages, research pages, bilingual `404.html`, `robots.txt`, `sitemap.xml` and matching PDFs under `cv/`, alongside the assets. Deploy this directory as the site root. |
 
 - Use `en` and `zh` for translated text. Share a plain string for identical text such as a product name or URL. Quote values containing YAML punctuation or use block mappings for longer passages.
 - Use unique entry IDs. `current_role` selects the role in the header, `featured` sets the card order and each publication's `ref` points to its research entry. Each featured item needs a category, summary and matching `site/assets/<id>.webp` illustration.
@@ -83,7 +83,8 @@ Chromium prints the same self-contained HTML that opens in a browser, using US L
 - [KmerFormer](https://ymj1123.github.io/cv/kmerformer.html) and [研究介紹](https://ymj1123.github.io/cv/kmerformer-zh.html) use `website.case_study`. The `ref` selects a publication and its research entry. The pooling diagram uses illustrative weights. When the manuscript status changes, edit `publications` and check the lab’s public citation.
 - [Demos](https://ymj1123.github.io/cv/#demos) reference CV projects by ID. Direct links use `#fireflies`, `#wishlist` or `#agents`. The first two run locally in [demos.js](site/assets/demos.js). The presentation opens YouTube on demand. New interactive demos need a corresponding panel in the template and a handler in the script.
 - [More projects](https://ymj1123.github.io/cv/#projects) uses `website.project_index` for display order. Reference existing CV project IDs or add site-only entries to `website.more_projects`. Entries after the first four appear under the archive.
-- For a domain or path change, update `website.base_url` to the public HTTPS directory including its trailing slash. The build derives the canonical URLs, language alternates, structured data, preview images and [sitemap](https://ymj1123.github.io/cv/sitemap.xml) from this setting.
+- The [skills](https://ymj1123.github.io/cv/#skills) and [awards](https://ymj1123.github.io/cv/#awards) sections share the CV’s `skills` and `awards` lists. The build creates a 180 × 180 touch icon from `mark.svg`.
+- For a domain or path change, update `website.base_url` to the public HTTPS directory including its trailing slash. The build derives the canonical URLs, language alternates, structured data, preview images, 404 links, robots sitemap reference and [sitemap](https://ymj1123.github.io/cv/sitemap.xml) from this setting. The project-level robots file is available under that directory. Site-wide crawler rules belong at the host root.
 
 ## Original RenderCV and LaTeX versions
 

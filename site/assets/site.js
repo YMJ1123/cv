@@ -1,9 +1,24 @@
 // Apply a saved palette before first paint when storage is available.
 const root = document.documentElement;
 root.classList.add("js");
+const systemDark = matchMedia("(prefers-color-scheme: dark)");
+let choice;
 try {
-  if (localStorage.getItem("theme") === "dark") root.dataset.theme = "dark";
+  choice = localStorage.getItem("theme");
 } catch { /* Browsing without persistent storage. */ }
+
+function applyTheme() {
+  const dark = choice ? choice === "dark" : systemDark.matches;
+  root.dataset.theme = dark ? "dark" : "light";
+  document.getElementById("theme")?.setAttribute("aria-pressed", dark);
+  // Match browser chrome to a manual override, even across page changes.
+  if (choice) {
+    const color = getComputedStyle(root).getPropertyValue("--paper").trim();
+    for (const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.content = color;
+  }
+}
+applyTheme();
+systemDark.addEventListener("change", () => { if (!choice) applyTheme(); });
 
 document.addEventListener("DOMContentLoaded", () => {
   const theme = document.getElementById("theme");
@@ -12,9 +27,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   theme.setAttribute("aria-pressed", root.dataset.theme === "dark");
   theme.addEventListener("click", () => {
-    const dark = root.dataset.theme !== "dark";
-    root.dataset.theme = dark ? "dark" : "light";
-    theme.setAttribute("aria-pressed", dark);
+    choice = root.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme();
     try {
       localStorage.setItem("theme", root.dataset.theme);
     } catch { /* Theme still applies to the current page. */ }

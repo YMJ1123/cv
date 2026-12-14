@@ -1,29 +1,12 @@
 <!doctype html>
 <html lang="{{ locale }}">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="{{ names.en }}" />
-  <title>{{ title }}</title>
-  <meta name="description" content="{{ description }}" />
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+  {% include "metadata.html" %}
   <link rel="canonical" href="{{ urls[lang] }}" />
   <link rel="alternate" hreflang="en" href="{{ urls.en }}" />
   <link rel="alternate" hreflang="zh-Hant" href="{{ urls.zh }}" />
   <link rel="alternate" hreflang="x-default" href="{{ urls.en }}" />
   <link rel="sitemap" type="application/xml" href="sitemap.xml" />
-  <meta property="og:type" content="{{ 'website' if is_study else 'profile' }}" />
-  <meta property="og:title" content="{{ title }}" />
-  <meta property="og:description" content="{{ description }}" />
-  <meta property="og:url" content="{{ urls[lang] }}" />
-  <meta property="og:locale" content="{{ tr('en_US', 'zh_TW') }}" />
-  <meta property="og:locale:alternate" content="{{ tr('zh_TW', 'en_US') }}" />
-  <meta property="og:image" content="{{ website.base_url }}{{ share }}" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="{{ title }}" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="{{ website.base_url }}{{ share }}" />
   <script type="application/ld+json">{{ schema | tojson }}</script>
   <link rel="stylesheet" href="assets/site.css" />
   <script src="assets/site.js"></script>

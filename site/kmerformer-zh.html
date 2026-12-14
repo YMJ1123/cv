@@ -4,14 +4,13 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="author" content="Ming-Ju Yang" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fcfbf7" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c1929" />
   <title>KmerFormer · 總體基因體短讀序分類 · 楊明儒</title>
   <meta name="description" content="楊明儒在臺大的 KmerFormer 碩士研究，探討 Transformer 如何表示與分類總體基因體短讀序。透過互動圖解比較平均池化和注意力池化，並查看實驗室公開程式碼。" />
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
-  <link rel="canonical" href="https://ymj1123.github.io/cv/kmerformer-zh.html" />
-  <link rel="alternate" hreflang="en" href="https://ymj1123.github.io/cv/kmerformer.html" />
-  <link rel="alternate" hreflang="zh-Hant" href="https://ymj1123.github.io/cv/kmerformer-zh.html" />
-  <link rel="alternate" hreflang="x-default" href="https://ymj1123.github.io/cv/kmerformer.html" />
-  <link rel="sitemap" type="application/xml" href="sitemap.xml" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180" />
+  <meta property="og:site_name" content="Ming-Ju Yang · 楊明儒" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="KmerFormer · 總體基因體短讀序分類 · 楊明儒" />
   <meta property="og:description" content="楊明儒在臺大的 KmerFormer 碩士研究，探討 Transformer 如何表示與分類總體基因體短讀序。透過互動圖解比較平均池化和注意力池化，並查看實驗室公開程式碼。" />
@@ -19,11 +18,20 @@
   <meta property="og:locale" content="zh_TW" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:image" content="https://ymj1123.github.io/cv/assets/kmerformer-zh.png" />
+  <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="KmerFormer · 總體基因體短讀序分類 · 楊明儒" />
+  <meta property="og:image:alt" content="楊明儒 · KmerFormer — 短讀序分類研究，配有 DNA 雙股螺旋插圖" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KmerFormer · 總體基因體短讀序分類 · 楊明儒" />
+  <meta name="twitter:description" content="楊明儒在臺大的 KmerFormer 碩士研究，探討 Transformer 如何表示與分類總體基因體短讀序。透過互動圖解比較平均池化和注意力池化，並查看實驗室公開程式碼。" />
   <meta name="twitter:image" content="https://ymj1123.github.io/cv/assets/kmerformer-zh.png" />
+  <meta name="twitter:image:alt" content="楊明儒 · KmerFormer — 短讀序分類研究，配有 DNA 雙股螺旋插圖" />
+  <link rel="canonical" href="https://ymj1123.github.io/cv/kmerformer-zh.html" />
+  <link rel="alternate" hreflang="en" href="https://ymj1123.github.io/cv/kmerformer.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://ymj1123.github.io/cv/kmerformer-zh.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ymj1123.github.io/cv/kmerformer.html" />
+  <link rel="sitemap" type="application/xml" href="sitemap.xml" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "description": "\u694a\u660e\u5112\u5728\u81fa\u5927\u7684 KmerFormer \u78a9\u58eb\u7814\u7a76\uff0c\u63a2\u8a0e Transformer \u5982\u4f55\u8868\u793a\u8207\u5206\u985e\u7e3d\u9ad4\u57fa\u56e0\u9ad4\u77ed\u8b80\u5e8f\u3002\u900f\u904e\u4e92\u52d5\u5716\u89e3\u6bd4\u8f03\u5e73\u5747\u6c60\u5316\u548c\u6ce8\u610f\u529b\u6c60\u5316\uff0c\u4e26\u67e5\u770b\u5be6\u9a57\u5ba4\u516c\u958b\u7a0b\u5f0f\u78bc\u3002", "image": "https://ymj1123.github.io/cv/assets/kmerformer-zh.png", "inLanguage": "zh-Hant", "mainEntity": {"@type": "CreativeWork", "creator": {"@id": "https://ymj1123.github.io/cv/#person", "@type": "Person", "alternateName": ["Louis Yang", "Ming-Ju Yang"], "image": "https://ymj1123.github.io/cv/assets/ming-ju-yang.webp", "jobTitle": "AI \u7814\u767c\u5de5\u7a0b\u5e2b", "name": "\u694a\u660e\u5112", "sameAs": ["https://github.com/YMJ1123", "https://www.linkedin.com/in/mingju-yang"], "url": "https://ymj1123.github.io/cv/zh.html", "worksFor": {"@type": "Organization", "name": "\u83ef\u64ce\u79d1\u6280\uff08ASRock\uff09"}}, "description": "\u7528\u65bc\u7e3d\u9ad4\u57fa\u56e0\u9ad4\u8b80\u5e8f\u5206\u985e\u7684\u8a5e\u5143\u5c64\u7d1a\u57fa\u56e0\u9ad4\u57fa\u790e\u6a21\u578b", "name": "KmerFormer"}, "name": "KmerFormer \u00b7 \u7e3d\u9ad4\u57fa\u56e0\u9ad4\u77ed\u8b80\u5e8f\u5206\u985e \u00b7 \u694a\u660e\u5112", "url": "https://ymj1123.github.io/cv/kmerformer-zh.html"}</script>
   <link rel="stylesheet" href="assets/site.css" />
   <script src="assets/site.js"></script>
