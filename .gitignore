@@ -4,4 +4,6 @@ __pycache__/
 /dist/private/
 /*.log
 /*-summary.md
+/codex-prompt-*.md
+/codex-summary-*.md
 /PROMPT.md

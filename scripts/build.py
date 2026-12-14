@@ -50,7 +50,7 @@ def period(entry, lang):
     if "date" in entry:
         return label(entry["date"])
     if entry.get("end") == "present" and "start" not in entry:
-        return "Current" if lang == "en" else "現職"
+        return "Current role" if lang == "en" else "現職"
     return " – ".join(label(entry[key]) for key in ("start", "end") if key in entry)
 
 

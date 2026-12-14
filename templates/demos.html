@@ -3,6 +3,7 @@
       <h2>{{ projects_label }}</h2>
       <a class="more" href="#projects">{{ tr("More projects", "更多專案") }} {{ icon("arrow") }}</a>
     </div>
+    <noscript><p>{{ tr("Enable JavaScript to try the simulations. You can still read the project details and explore the code below.", "開啟 JavaScript 即可操作模擬。下方的專案細節與原始碼連結仍可使用。") }}</p></noscript>
     <div class="demo-links" role="group" aria-label="{{ projects_label }}">
       {% for demo in website.demos %}
       <a id="{{ demo.ref }}" href="#{{ demo.ref }}" aria-controls="{{ demo.ref }}-panel">{{ demo.label }}</a>
@@ -16,6 +17,7 @@
         <h3 id="{{ demo.ref }}-title">{{ demo.title }}</h3>
         <p>{{ demo.text }}</p>
         {% if demo.ref == "wishlist" %}<p>{{ project.bullets[0] }}</p>{% endif %}
+        {% if demo.instructions is defined %}<p class="interactive">{{ demo.instructions }}</p>{% endif %}
         <a class="more" href="{{ demo.source | default(project.url) }}">{{ icon("github") }} {{ tr("Source code", "原始碼") }} {{ icon("diagonal") }}</a>
         <details>
           <summary>{{ tr("Project details", "專案細節") }} {{ icon("plus") }}</summary>
@@ -75,7 +77,6 @@
       {% endif %}
     </article>
     {% endfor %}
-    <noscript><p>{{ tr("Enable JavaScript for the simulations or explore the source links above.", "開啟 JavaScript 即可操作模擬，也可以直接查看上方原始碼。") }}</p></noscript>
   </section>
 
   {% macro project_rows(items) %}

@@ -19,8 +19,9 @@ experience:
     title: {en: AI R&D Engineer, zh: AI 研發工程師}
     organization: {en: ASRock, zh: 華擎科技（ASRock）}
     unit: {en: AI R&D Center, zh: AI 研發中心}
+    # [TODO] Confirm the ASRock start month and year.
     end: present
-    # [TODO] Add a verified impact metric when available.
+    # [TODO] Is there a verified, publicly shareable impact metric? Keep the role generic.
     short_title: {en: AI R&D at ASRock, zh: 華擎 AI 研發}
     category: {en: Engineering, zh: 工程}
     summary:
@@ -31,7 +32,7 @@ experience:
     organization: MISSMI Intelligence Co., Ltd.
     location: {en: "Remote (Taipei, Taiwan)", zh: 遠端（台灣台北）}
     start: 2024-01
-    end: present
+    end: present  # [TODO] confirm end date for MISSMI, or confirm still current.
     summary:
       en: Owned a production bioinformatics pipeline for national precision medicine programs.
       zh: 負責國家精準醫療計畫正式上線的生物資訊分析流程。
@@ -62,7 +63,7 @@ education:
     organization: {en: "National Taiwan University, College of EECS", zh: 國立臺灣大學電機資訊學院}
     location: {en: "Taipei, Taiwan", zh: 台灣台北}
     start: 2024-09
-    end: present
+    end: present  # [TODO] confirm end date for the master's program, or confirm still enrolled.
     bullets:
       - en: Thesis — KmerFormer. Research in metagenomics, deep learning, and foundation models.
         zh: 碩士論文為 KmerFormer，研究方向涵蓋總體基因體學、深度學習與基礎模型。
@@ -86,7 +87,7 @@ research:
       en: Token-level genomic foundation model for metagenomic read classification
       zh: 用於總體基因體讀序分類的詞元層級基因體基礎模型
     start: 2025-02
-    end: present
+    end: present  # [TODO] confirm end date for KmerFormer research, or confirm still ongoing.
     summary:
       en: My thesis explores how Transformers classify short DNA reads in a study spanning 1,535 species.
       zh: 我的碩士研究探討如何用 Transformer 分類總體基因體短讀序，研究範圍涵蓋 1,535 個物種。
@@ -124,6 +125,7 @@ teaching:
     short_title: {en: NTU TechBio TA, zh: 臺大 TechBio 助教}
     organization: {en: National Taiwan University, zh: 國立臺灣大學}
     category: {en: Teaching, zh: 教學}
+    # [TODO] Confirm the TechBio teaching term.
     # [TODO] Add a verified student count when available.
     summary:
       en: I helped students predict promoters in DNA sequences and evaluate protein–ligand docking.
@@ -144,10 +146,10 @@ projects:
     bullets:
       - en: Combined 30+ items from 19 active users into shared orders, saving an estimated NT$1,300 in shipping.
         zh: 服務 19 位活躍使用者，彙整 30 多項商品，透過合併出貨估計節省約新台幣 1,300 元運費。
-      - en: Linked Discord webhooks, n8n and Google Sheets for an auditable wishlist and biweekly order summaries.
-        zh: 透過 n8n 串接 Discord webhook 與 Google 試算表，建立可追溯的共用清單與每兩週一次的訂單摘要。
-      - en: Used LLM agents to parse requests such as “@bot I want to buy 1 set of black slippers at [link]” into structured orders with validation and error handling.
-        zh: 以語言模型代理解析依連結購買黑色拖鞋等自然語言需求，並驗證結構化輸出及處理錯誤。
+      - en: The Discord bot uses Python to read and update the shared shopping list directly in Google Sheets.
+        zh: Discord 機器人透過 Python 直接讀寫 Google 試算表中的共用購物清單。
+      - en: Used a language model to extract item names, quantities and links from chat messages, then validated the structured orders and handled errors.
+        zh: 以語言模型從聊天訊息中擷取商品名稱、數量與連結，並驗證結構化訂單及處理錯誤。
   - id: camera
     title: {en: Smart Security Camera Alert System, zh: 智慧攝影機警報系統}
     url: https://github.com/YMJ1123/Smart-Security-Camera-Alert-System
@@ -288,14 +290,20 @@ website:
       label: {en: Fireflies, zh: 螢火蟲}
       title: {en: How fireflies find a rhythm, zh: 螢火蟲怎麼一起發光？}
       text:
-        en: Each firefly starts with its own rhythm. Increase the coupling to see the Kuramoto model bring them into sync. A synchrony score near 1 means they flash together.
-        zh: 每隻螢火蟲都有自己的節奏。把耦合強度往右拉，看看 Kuramoto 模型如何讓牠們逐漸同步。同步度越接近 1，閃光的時間就越一致。
+        en: Each firefly starts with its own rhythm. The Kuramoto model shows how they can gradually flash in sync.
+        zh: 每隻螢火蟲都有自己的節奏。Kuramoto 模型能模擬牠們逐漸同步發光的過程。
+      instructions:
+        en: Increase the coupling and watch the synchrony score. A score near 1 means they flash together.
+        zh: 把耦合強度往右拉，觀察同步度的變化。同步度越接近 1，閃光的時間就越一致。
     - ref: wishlist
       label: {en: Group orders, zh: 團購分帳}
       title: {en: From Discord to checkout, zh: 從 Discord 訊息到團購結帳}
       text:
-        en: My bot turns chat messages into a shared shopping list. It reads receipts and splits the bill. Try changing the total to see how the cost is divided in proportion to each person’s order.
-        zh: 我做的機器人會把聊天訊息整理成共用購物清單，還能讀取訂單截圖並分帳。試著調整實付總額，看看每個人依商品金額比例要分攤多少。
+        en: My Discord bot turns chat messages into a shared shopping list in Google Sheets. It reads order screenshots and splits the bill.
+        zh: 我做的 Discord 機器人會把聊天訊息整理成 Google 試算表中的共用購物清單，還能讀取訂單截圖並分帳。
+      instructions:
+        en: Change the total to see how much each person pays based on their share of the order.
+        zh: 試著調整實付總額，看看每個人依商品金額比例要分攤多少。
     - ref: agents
       label: {en: LLM agents, zh: 語言模型代理}
       title: {en: "What do agents remember?", zh: AI 代理記得什麼？}

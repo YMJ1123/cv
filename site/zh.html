@@ -44,6 +44,8 @@
       <a href="#demos">展示</a>
       <a href="#experience">工作經歷</a>
       <a href="#publications">研究發表</a>
+      <a href="#skills">技能</a>
+      <a href="#awards">獎項</a>
       <a href="#contact">聯絡</a>
     </nav>
     <div class="controls">
@@ -126,7 +128,7 @@
         <div class="art"><img class="illustration" src="assets/asrock.webp" width="960" height="400" alt="" /></div>
         <div class="card-body">
           <p class="category">工程</p>
-          <h3><button data-dialog="asrock" aria-haspopup="dialog">華擎 AI 研發 <svg class="icon diagonal" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <h3><button data-dialog="asrock" commandfor="asrock" command="show-modal" aria-haspopup="dialog">華擎 AI 研發 <svg class="icon diagonal" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
   <path d="M5 19 19 5M6 5h13v13"/>
 </svg></button></h3>
           <p>現任華擎科技 AI 研發中心工程師，專注於人工智慧與機器學習系統。</p>
@@ -136,7 +138,7 @@
         <div class="art"><img class="illustration" src="assets/techbio.webp" width="960" height="400" alt="" /></div>
         <div class="card-body">
           <p class="category">教學</p>
-          <h3><button data-dialog="techbio" aria-haspopup="dialog">臺大 TechBio 助教 <svg class="icon diagonal" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <h3><button data-dialog="techbio" commandfor="techbio" command="show-modal" aria-haspopup="dialog">臺大 TechBio 助教 <svg class="icon diagonal" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
   <path d="M5 19 19 5M6 5h13v13"/>
 </svg></button></h3>
           <p>協助兩項計算生物學作業教學，涵蓋啟動子預測與蛋白質－配體對接評估。</p>
@@ -167,6 +169,7 @@
   <path d="M3 12h17m-7-7 7 7-7 7"/>
 </svg></a>
     </div>
+    <noscript><p>開啟 JavaScript 即可操作模擬。下方的專案細節與原始碼連結仍可使用。</p></noscript>
     <div class="demo-links" role="group" aria-label="專案展示">
       <a id="fireflies" href="#fireflies" aria-controls="fireflies-panel">螢火蟲</a>
       <a id="wishlist" href="#wishlist" aria-controls="wishlist-panel">團購分帳</a>
@@ -176,8 +179,8 @@
       <div class="demo-text">
         <p class="category">2025.07</p>
         <h3 id="fireflies-title">螢火蟲怎麼一起發光？</h3>
-        <p>每隻螢火蟲都有自己的節奏。把耦合強度往右拉，看看 Kuramoto 模型如何讓牠們逐漸同步。同步度越接近 1，閃光的時間就越一致。</p>
-        <a class="more" href="https://github.com/YMJ1123/fireflies_sync_demo"><svg class="icon github" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <p>每隻螢火蟲都有自己的節奏。Kuramoto 模型能模擬牠們逐漸同步發光的過程。</p>
+<p class="interactive">把耦合強度往右拉，觀察同步度的變化。同步度越接近 1，閃光的時間就越一致。</p>        <a class="more" href="https://github.com/YMJ1123/fireflies_sync_demo"><svg class="icon github" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
   <path stroke="none" fill="currentColor" d="M12 .9a11.3 11.3 0 0 0-3.57 22c.56.1.77-.25.77-.54v-2.1c-3.14.69-3.8-1.33-3.8-1.33-.52-1.3-1.26-1.65-1.26-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.17 1.73 1.17 1 1.73 2.64 1.23 3.29.94.1-.73.39-1.23.71-1.52-2.51-.29-5.15-1.26-5.15-5.59 0-1.23.44-2.24 1.16-3.04-.12-.29-.5-1.44.11-3 0 0 .95-.3 3.11 1.16a10.9 10.9 0 0 1 5.66 0C17 5.25 17.95 5.55 17.95 5.55c.61 1.56.23 2.71.11 3 .72.8 1.16 1.81 1.16 3.04 0 4.34-2.64 5.3-5.16 5.58.4.35.77 1.04.77 2.1v3.09c0 .3.2.65.78.54A11.3 11.3 0 0 0 12 .9Z"/>
 </svg> 原始碼 <svg class="icon diagonal" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
   <path d="M5 19 19 5M6 5h13v13"/>
@@ -210,8 +213,8 @@
       <div class="demo-text">
         <p class="category">2025.10 – 至今</p>
         <h3 id="wishlist-title">從 Discord 訊息到團購結帳</h3>
-        <p>我做的機器人會把聊天訊息整理成共用購物清單，還能讀取訂單截圖並分帳。試著調整實付總額，看看每個人依商品金額比例要分攤多少。</p>
-<p>服務 19 位活躍使用者，彙整 30 多項商品，透過合併出貨估計節省約新台幣 1,300 元運費。</p>        <a class="more" href="https://github.com/YMJ1123/ShoppingList-Discord-Bot"><svg class="icon github" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <p>我做的 Discord 機器人會把聊天訊息整理成 Google 試算表中的共用購物清單，還能讀取訂單截圖並分帳。</p>
+<p>服務 19 位活躍使用者，彙整 30 多項商品，透過合併出貨估計節省約新台幣 1,300 元運費。</p><p class="interactive">試著調整實付總額，看看每個人依商品金額比例要分攤多少。</p>        <a class="more" href="https://github.com/YMJ1123/ShoppingList-Discord-Bot"><svg class="icon github" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
   <path stroke="none" fill="currentColor" d="M12 .9a11.3 11.3 0 0 0-3.57 22c.56.1.77-.25.77-.54v-2.1c-3.14.69-3.8-1.33-3.8-1.33-.52-1.3-1.26-1.65-1.26-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.17 1.73 1.17 1 1.73 2.64 1.23 3.29.94.1-.73.39-1.23.71-1.52-2.51-.29-5.15-1.26-5.15-5.59 0-1.23.44-2.24 1.16-3.04-.12-.29-.5-1.44.11-3 0 0 .95-.3 3.11 1.16a10.9 10.9 0 0 1 5.66 0C17 5.25 17.95 5.55 17.95 5.55c.61 1.56.23 2.71.11 3 .72.8 1.16 1.81 1.16 3.04 0 4.34-2.64 5.3-5.16 5.58.4.35.77 1.04.77 2.1v3.09c0 .3.2.65.78.54A11.3 11.3 0 0 0 12 .9Z"/>
 </svg> 原始碼 <svg class="icon diagonal" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
   <path d="M5 19 19 5M6 5h13v13"/>
@@ -220,7 +223,7 @@
           <summary>專案細節 <svg class="icon plus" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
   <path d="M4 12h16M12 4v16"/>
 </svg></summary>
-          <ul><li>透過 n8n 串接 Discord webhook 與 Google 試算表，建立可追溯的共用清單與每兩週一次的訂單摘要。</li><li>以語言模型代理解析依連結購買黑色拖鞋等自然語言需求，並驗證結構化輸出及處理錯誤。</li></ul>
+          <ul><li>Discord 機器人透過 Python 直接讀寫 Google 試算表中的共用購物清單。</li><li>以語言模型從聊天訊息中擷取商品名稱、數量與連結，並驗證結構化訂單及處理錯誤。</li></ul>
         </details>
       </div>
       <div class="receipt interactive">
@@ -294,7 +297,6 @@
         <small>YouTube · 中文</small>
       </a>
     </article>
-    <noscript><p>開啟 JavaScript 即可操作模擬，也可以直接查看上方原始碼。</p></noscript>
   </section>
 
   <section id="projects" class="wrap showcase">
@@ -401,7 +403,7 @@
     <h2>工作經歷</h2>
     <div>
       <article class="row">
-        <p class="period">現職</p>
+        <p class="category">現職</p>
         <h3>AI 研發工程師</h3>
         <p>AI 研發中心 · 華擎科技（ASRock）</p>
       </article>
@@ -501,28 +503,70 @@
       </article>
     </div>
   </section>
+
+  <section class="wrap split" id="skills">
+    <h2>專業技能</h2>
+    <dl>
+      <div>
+        <dt>機器學習與 AI</dt>
+        <dd>PyTorch、Transformers、scikit-learn、XGBoost、LLM、n8n、LoRA、MCP、代理技能與工具使用</dd>
+      </div>
+      <div>
+        <dt>程式語言</dt>
+        <dd>C/C++, Python, Java, JavaScript</dd>
+      </div>
+      <div>
+        <dt>後端與系統</dt>
+        <dd>Django, REST APIs, WebSocket, PostgreSQL</dd>
+      </div>
+      <div>
+        <dt>開發工具</dt>
+        <dd>Docker, Git, Linux, LaTeX</dd>
+      </div>
+      <div>
+        <dt>電腦視覺</dt>
+        <dd>OpenCV</dd>
+      </div>
+      <div>
+        <dt>語言</dt>
+        <dd>中文為母語，英文流利（TOEIC 910、TOEFL iBT 100）</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="wrap split" id="awards">
+    <h2>證書與獎項</h2>
+    <div>
+      <article class="row">
+        <p class="period">2020.09 – 2025.11</p>
+        <h3>台積電半導體學程證書</h3>
+<p>國立臺灣大學與台積電</p>        <p>完成半導體製程與元件基礎的聯合學程。</p>
+      </article>
+      <article class="row">
+        <p class="period">2023.10</p>
+        <h3>國家太空中心特別獎</h3>
+        <p>於 2023 NASA 黑客松（International Space Apps Challenge）獲獎。</p>
+      </article>
+    </div>
+  </section>
 </main>
 
 <footer id="contact">
   <div class="wrap">
     <div>
       <h2>與我聯絡</h2>
-      <a href="mailto:ymj0983671795@gmail.com">ymj0983671795@gmail.com <svg class="icon diagonal" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M5 19 19 5M6 5h13v13"/>
-</svg></a>
-    </div>
-    <div class="socials">
-  <a href="https://github.com/YMJ1123" aria-label="GitHub" title="GitHub"><svg class="icon github" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" fill="currentColor" d="M12 .9a11.3 11.3 0 0 0-3.57 22c.56.1.77-.25.77-.54v-2.1c-3.14.69-3.8-1.33-3.8-1.33-.52-1.3-1.26-1.65-1.26-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.17 1.73 1.17 1 1.73 2.64 1.23 3.29.94.1-.73.39-1.23.71-1.52-2.51-.29-5.15-1.26-5.15-5.59 0-1.23.44-2.24 1.16-3.04-.12-.29-.5-1.44.11-3 0 0 .95-.3 3.11 1.16a10.9 10.9 0 0 1 5.66 0C17 5.25 17.95 5.55 17.95 5.55c.61 1.56.23 2.71.11 3 .72.8 1.16 1.81 1.16 3.04 0 4.34-2.64 5.3-5.16 5.58.4.35.77 1.04.77 2.1v3.09c0 .3.2.65.78.54A11.3 11.3 0 0 0 12 .9Z"/>
-</svg></a>
-  <a href="https://www.linkedin.com/in/mingju-yang" aria-label="LinkedIn" title="LinkedIn"><svg class="icon linkedin" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" fill="currentColor" fill-rule="evenodd" d="M3.4 1.5h17.2a1.9 1.9 0 0 1 1.9 1.9v17.2a1.9 1.9 0 0 1-1.9 1.9H3.4a1.9 1.9 0 0 1-1.9-1.9V3.4a1.9 1.9 0 0 1 1.9-1.9Zm1.2 7.9v10h3.1v-10Zm1.55-5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 1 0 0-3.6ZM10 9.4v10h3.1v-5c0-1.45.29-2.56 1.93-2.56 1.59 0 1.66 1.4 1.66 2.63v4.93h3.1v-5.55c0-2.72-.6-4.7-3.72-4.7-1.5 0-2.5.82-3.01 1.64V9.4Z"/>
-</svg></a>
-  <a href="mailto:ymj0983671795@gmail.com" aria-label="電子郵件" title="ymj0983671795@gmail.com"><svg class="icon mail" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <div class="contact-links">
+        <a href="mailto:ymj0983671795@gmail.com"><svg class="icon mail" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
   <rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/>
-</svg></a>
-</div>
-
+</svg>ymj0983671795@gmail.com</a>
+        <a href="https://github.com/YMJ1123"><svg class="icon github" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" fill="currentColor" d="M12 .9a11.3 11.3 0 0 0-3.57 22c.56.1.77-.25.77-.54v-2.1c-3.14.69-3.8-1.33-3.8-1.33-.52-1.3-1.26-1.65-1.26-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.17 1.73 1.17 1 1.73 2.64 1.23 3.29.94.1-.73.39-1.23.71-1.52-2.51-.29-5.15-1.26-5.15-5.59 0-1.23.44-2.24 1.16-3.04-.12-.29-.5-1.44.11-3 0 0 .95-.3 3.11 1.16a10.9 10.9 0 0 1 5.66 0C17 5.25 17.95 5.55 17.95 5.55c.61 1.56.23 2.71.11 3 .72.8 1.16 1.81 1.16 3.04 0 4.34-2.64 5.3-5.16 5.58.4.35.77 1.04.77 2.1v3.09c0 .3.2.65.78.54A11.3 11.3 0 0 0 12 .9Z"/>
+</svg>GitHub</a>
+        <a href="https://www.linkedin.com/in/mingju-yang"><svg class="icon linkedin" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" fill="currentColor" fill-rule="evenodd" d="M3.4 1.5h17.2a1.9 1.9 0 0 1 1.9 1.9v17.2a1.9 1.9 0 0 1-1.9 1.9H3.4a1.9 1.9 0 0 1-1.9-1.9V3.4a1.9 1.9 0 0 1 1.9-1.9Zm1.2 7.9v10h3.1v-10Zm1.55-5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 1 0 0-3.6ZM10 9.4v10h3.1v-5c0-1.45.29-2.56 1.93-2.56 1.59 0 1.66 1.4 1.66 2.63v4.93h3.1v-5.55c0-2.72-.6-4.7-3.72-4.7-1.5 0-2.5.82-3.01 1.64V9.4Z"/>
+</svg>LinkedIn</a>
+      </div>
+    </div>
     <a href="#top" class="top">回到頂端 <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
   <path d="M3 12h17m-7-7 7 7-7 7"/>
 </svg></a>

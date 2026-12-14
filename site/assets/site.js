@@ -1,5 +1,6 @@
 // Apply a saved palette before first paint when storage is available.
 const root = document.documentElement;
+root.classList.add("js");
 try {
   if (localStorage.getItem("theme") === "dark") root.dataset.theme = "dark";
 } catch { /* Browsing without persistent storage. */ }
@@ -48,7 +49,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   for (const trigger of document.querySelectorAll("[data-dialog]")) {
     const panel = document.getElementById(trigger.dataset.dialog);
-    trigger.addEventListener("click", () => panel.showModal());
+    if (!("commandForElement" in trigger)) {
+      trigger.addEventListener("click", () => panel.showModal());
+    }
     panel.addEventListener("click", event => {
       if (event.target === panel) panel.close();
     });

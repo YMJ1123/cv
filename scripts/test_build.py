@@ -18,6 +18,7 @@ LANGUAGES = {"en": ("index.html", "en"), "zh": ("zh.html", "zh-Hant")}
 
 
 def check_public(text, path):
+    assert not re.search(r"\[TODO\]|\.private/|dist/private/|\btelephone\b|\bhomeAddress\b", text, re.I), path
     # The contact email itself contains digits. Check for separate phone numbers
     # and hidden call links without embedding a private number in the tests.
     text = re.sub(r"[\w.+-]+@[\w.-]+", "", text)
@@ -33,12 +34,17 @@ def check_html(path, locale):
     # parse catches mismatched tags that a permissive HTML parser would repair.
     doc = ET.fromstring(source.removeprefix("<!doctype html>"))
     assert doc.tag == "html" and doc.get("lang") == locale, path
-    assert doc.findtext("head/title") and doc.find("body/main") is not None, path
+    assert doc.findtext("head/title") and len(doc.findall("body/main")) == 1, path
     assert len(doc.findall(".//h1")) == 1, path
+    level = 0
+    for heading in (e for e in doc.iter() if re.fullmatch(r"h[1-6]", e.tag)):
+        assert int(heading.tag[1]) <= level + 1, f"Skipped heading level in {path}"
+        level = int(heading.tag[1])
+    assert all("alt" in img.attrib for img in doc.iter("img")), path
     ids = [node.get("id") for node in doc.iter() if "id" in node.attrib]
     assert len(ids) == len(set(ids)), f"Duplicate id in {path}"
     for node in doc.iter():
-        for key in ("data-dialog", "aria-controls", "aria-labelledby", "for"):
+        for key in ("data-dialog", "commandfor", "aria-controls", "aria-labelledby", "for"):
             if key in node.attrib:
                 assert node.get(key) in ids, f"Missing target in {node.attrib}"
         for key in ("src", "href"):
@@ -55,6 +61,21 @@ def check_html(path, locale):
             else:
                 assert url.fragment in ids, f"Broken anchor in {node.attrib}"
     return doc
+
+
+def check_profile_sections(doc, profile, lang):
+    def localized(value):
+        return value[lang] if isinstance(value, dict) else value
+
+    skills = doc.find(".//section[@id='skills']")
+    assert [(s.findtext("dt"), s.findtext("dd")) for s in skills.findall("dl/div")] == [
+        (localized(s["label"]), localized(s["details"])) for s in profile["skills"]]
+    awards = doc.findall(".//section[@id='awards']//article")
+    assert len(awards) == len(profile["awards"])
+    for article, award in zip(awards, profile["awards"]):
+        assert article.findtext("h3") == localized(award["title"])
+        assert localized(award["summary"]) in "".join(article.itertext())
+        assert article.findtext("p[@class='period']")
 
 
 def check_pdf(path, phrases, contacts):
@@ -133,6 +154,7 @@ def test_build():
         assert {a.get("href") for a in cv.findall(".//header//a")} == contacts
         check_pdf(DIST / f"{stem}.pdf", phrases, contacts)
         case = check_html(SITE / RESEARCH[lang], locale)
+        check_profile_sections(site, profile, lang)
         check_metadata(site, locale, home_urls[locale], home_urls, base, "ProfilePage")
         check_metadata(case, locale, case_urls[locale], case_urls, base, "WebPage")
         assert site.find(".//img[@src='" + web["portrait"] + "']") is not None
@@ -150,6 +172,8 @@ def test_build():
         for link in links:
             assert link.read_bytes() == (DIST / link.name).read_bytes(), link
         for doc in (site, case):
+            assert {a.get("href") for a in doc.findall(".//footer//a")} == contacts | {"#top"}
+            assert doc.find("body/header//nav") is not None
             for tag in doc.iter("script"):
                 if tag.get("type") == "application/ld+json":
                     check_public(json.dumps(json.loads(tag.text), ensure_ascii=False), filename)
@@ -157,6 +181,9 @@ def test_build():
                     assert tag.get("src") and not tag.text, "Keep JavaScript in external files"
                     scripts.add(SITE / tag.get("src"))
     assert scripts, "No site script found"
+    for path in SITE.rglob("*"):
+        if path.is_file() and path.suffix in {".js", ".svg", ".css", ".xml", ".txt"}:
+            check_public(path.read_text(encoding="utf-8"), path)
     for script in scripts:
         subprocess.run(["node", "--check", str(script)], check=True)
     print("Passed YAML, build, PDF, HTML, SEO, social card, download and JavaScript checks.")

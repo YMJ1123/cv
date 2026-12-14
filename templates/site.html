@@ -32,7 +32,7 @@
           {% if item == study.work %}
           <h3><a href="{{ research_page }}">{{ item.title }} {{ icon("diagonal") }}</a></h3>
           {% else %}
-          <h3><button data-dialog="{{ item.id }}" aria-haspopup="dialog">{{ item.short_title | default(item.title) }} {{ icon("diagonal") }}</button></h3>
+          <h3><button data-dialog="{{ item.id }}" commandfor="{{ item.id }}" command="show-modal" aria-haspopup="dialog">{{ item.short_title | default(item.title) }} {{ icon("diagonal") }}</button></h3>
           {% endif %}
           <p>{{ item.summary }}</p>
         </div>
@@ -62,7 +62,7 @@
     <div>
       {% for entry in entries %}
       <article class="row">
-        <p class="period">{{ entry.period }}</p>
+        <p class="{{ 'category' if entry == current and entry.start is undefined else 'period' }}">{{ entry.period }}</p>
         <h3>{{ entry.title }}</h3>
         <p>{% if entry.unit is defined %}{{ entry.unit }} · {% endif %}{{ entry.organization }}</p>
         {% if entry.bullets is defined %}
@@ -93,6 +93,32 @@
           {{ details(pub.work) }}
         </details>
         {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="wrap split" id="skills">
+    <h2>{{ tr("Skills", "專業技能") }}</h2>
+    <dl>
+      {% for skill in skills %}
+      <div>
+        <dt>{{ skill.label }}</dt>
+        <dd>{{ skill.details }}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+  </section>
+
+  <section class="wrap split" id="awards">
+    <h2>{{ tr("Certifications & awards", "證書與獎項") }}</h2>
+    <div>
+      {% for award in awards %}
+      <article class="row">
+        <p class="period">{{ award.period }}</p>
+        <h3>{{ award.title }}</h3>
+        {% if award.organization is defined %}<p>{{ award.organization }}</p>{% endif %}
+        <p>{{ award.summary }}</p>
       </article>
       {% endfor %}
     </div>

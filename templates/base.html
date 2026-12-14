@@ -72,6 +72,8 @@
       <a href="{{ prefix }}#demos">{{ tr("Demos", "展示") }}</a>
       <a href="{{ prefix }}#experience">{{ experience_label }}</a>
       <a href="{{ prefix }}#publications">{{ publications_label }}</a>
+      <a href="{{ prefix }}#skills">{{ tr("Skills", "技能") }}</a>
+      <a href="{{ prefix }}#awards">{{ tr("Awards", "獎項") }}</a>
       <a href="#contact">{{ contact_label }}</a>
     </nav>
     <div class="controls">
@@ -98,9 +100,12 @@
   <div class="wrap">
     <div>
       <h2>{{ tr("Get in touch", "與我聯絡") }}</h2>
-      <a href="mailto:{{ contact.email }}">{{ contact.email }} {{ icon('diagonal') }}</a>
+      <div class="contact-links">
+        <a href="mailto:{{ contact.email }}">{{ icon("mail") }}{{ contact.email }}</a>
+        <a href="{{ contact.github.url }}">{{ icon("github") }}GitHub</a>
+        <a href="{{ contact.linkedin.url }}">{{ icon("linkedin") }}LinkedIn</a>
+      </div>
     </div>
-    {{ socials() }}
     <a href="#top" class="top">{{ tr("Back to top", "回到頂端") }} {{ icon("arrow") }}</a>
   </div>
 </footer>

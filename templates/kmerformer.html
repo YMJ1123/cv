@@ -31,10 +31,8 @@
         <p>{{ story.pooling }}</p>
         <fieldset class="pool">
           <legend>{{ tr("Compare pooling methods", "比較池化方式") }}</legend>
-          <input type="radio" name="pooling" id="mean" />
-          <label for="mean">{{ tr("Mean pooling", "平均池化") }}</label>
-          <input type="radio" name="pooling" id="attention" checked="checked" />
-          <label for="attention">{{ tr("Attention pooling", "注意力池化") }}</label>
+          <label><input type="radio" name="pooling" id="mean" />{{ tr("Mean pooling", "平均池化") }}</label>
+          <label><input type="radio" name="pooling" id="attention" checked="checked" />{{ tr("Attention pooling", "注意力池化") }}</label>
           <div class="weights" aria-hidden="true">
             {% for position in range(1, 9) %}
             <span>{{ "%02d"|format(position) }}</span>
