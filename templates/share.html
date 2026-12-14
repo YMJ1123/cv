@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="{{ locale }}">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src file:" />
+  <style>
+    body { margin: 0; background: #fcfbf7; color: #10253f; font: 32px Arial, "Noto Sans CJK TC", sans-serif; }
+    img { width: 76px; vertical-align: middle; }
+    .art { position: fixed; width: 875px; bottom: 0; right: -72px; mix-blend-mode: multiply;
+           mask-image: linear-gradient(90deg, transparent, black 33%); z-index: -1; }
+    .research { width: 920px; bottom: 90px; right: -175px; }
+    main { padding: 80px 72px; }
+    p { margin: 76px 0 12px; color: #ab3715; font-size: 27px; }
+    h1 { margin: 0 0 24px -5px; font: 104px/1.2 "Times New Roman", "Noto Serif CJK TC", serif; letter-spacing: -4px; }
+    span { display: block; width: 520px; line-height: 1.4; text-wrap: balance; }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="{{ assets }}/mark.svg" alt="" />
+    {% if is_study %}
+    <p>{{ person.name }} · {{ tr("Master’s research", "碩士研究") }}</p>
+    <h1>{{ study.work.title }}</h1>
+    <span>{{ tr("Classifying short DNA reads with Transformers", "用 Transformer 辨識短讀序的來源") }}</span>
+    <img class="art research" src="{{ assets }}/kmerformer.webp" alt="" />
+    {% else %}
+    <p>{{ person.short_name }} · {{ person.location }}</p>
+    <h1>{{ person.name }}</h1>
+    <span>{{ current.title }} · {{ current.organization }}</span>
+    <img class="art" src="{{ assets }}/taipei.webp" alt="" />
+    {% endif %}
+  </main>
+</body>
+</html>

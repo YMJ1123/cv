@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="author" content="Ming-Ju Yang" />
+  <title>KmerFormer · 總體基因體短讀序分類 · 楊明儒</title>
+  <meta name="description" content="楊明儒在臺大的 KmerFormer 碩士研究，探討 Transformer 如何表示與分類總體基因體短讀序。透過互動圖解比較平均池化和注意力池化，並查看實驗室公開程式碼。" />
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://ymj1123.github.io/cv/kmerformer-zh.html" />
+  <link rel="alternate" hreflang="en" href="https://ymj1123.github.io/cv/kmerformer.html" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://ymj1123.github.io/cv/kmerformer-zh.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ymj1123.github.io/cv/kmerformer.html" />
+  <link rel="sitemap" type="application/xml" href="sitemap.xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="KmerFormer · 總體基因體短讀序分類 · 楊明儒" />
+  <meta property="og:description" content="楊明儒在臺大的 KmerFormer 碩士研究，探討 Transformer 如何表示與分類總體基因體短讀序。透過互動圖解比較平均池化和注意力池化，並查看實驗室公開程式碼。" />
+  <meta property="og:url" content="https://ymj1123.github.io/cv/kmerformer-zh.html" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:image" content="https://ymj1123.github.io/cv/assets/kmerformer-zh.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="KmerFormer · 總體基因體短讀序分類 · 楊明儒" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://ymj1123.github.io/cv/assets/kmerformer-zh.png" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "description": "\u694a\u660e\u5112\u5728\u81fa\u5927\u7684 KmerFormer \u78a9\u58eb\u7814\u7a76\uff0c\u63a2\u8a0e Transformer \u5982\u4f55\u8868\u793a\u8207\u5206\u985e\u7e3d\u9ad4\u57fa\u56e0\u9ad4\u77ed\u8b80\u5e8f\u3002\u900f\u904e\u4e92\u52d5\u5716\u89e3\u6bd4\u8f03\u5e73\u5747\u6c60\u5316\u548c\u6ce8\u610f\u529b\u6c60\u5316\uff0c\u4e26\u67e5\u770b\u5be6\u9a57\u5ba4\u516c\u958b\u7a0b\u5f0f\u78bc\u3002", "image": "https://ymj1123.github.io/cv/assets/kmerformer-zh.png", "inLanguage": "zh-Hant", "mainEntity": {"@type": "CreativeWork", "creator": {"@id": "https://ymj1123.github.io/cv/#person", "@type": "Person", "alternateName": ["Louis Yang", "Ming-Ju Yang"], "image": "https://ymj1123.github.io/cv/assets/ming-ju-yang.webp", "jobTitle": "AI \u7814\u767c\u5de5\u7a0b\u5e2b", "name": "\u694a\u660e\u5112", "sameAs": ["https://github.com/YMJ1123", "https://www.linkedin.com/in/mingju-yang"], "url": "https://ymj1123.github.io/cv/zh.html", "worksFor": {"@type": "Organization", "name": "\u83ef\u64ce\u79d1\u6280\uff08ASRock\uff09"}}, "description": "\u7528\u65bc\u7e3d\u9ad4\u57fa\u56e0\u9ad4\u8b80\u5e8f\u5206\u985e\u7684\u8a5e\u5143\u5c64\u7d1a\u57fa\u56e0\u9ad4\u57fa\u790e\u6a21\u578b", "name": "KmerFormer"}, "name": "KmerFormer \u00b7 \u7e3d\u9ad4\u57fa\u56e0\u9ad4\u77ed\u8b80\u5e8f\u5206\u985e \u00b7 \u694a\u660e\u5112", "url": "https://ymj1123.github.io/cv/kmerformer-zh.html"}</script>
+  <link rel="stylesheet" href="assets/site.css" />
+  <script src="assets/site.js"></script>
+
+</head>
+<body id="top">
+<a href="#main" class="skip">跳至主要內容</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="zh.html#top">
+      <img src="assets/mark.svg" width="44" height="34" alt="" />
+      Louis Yang
+    </a>
+    <nav id="nav" aria-label="主要選單">
+      <a href="zh.html#work">作品</a>
+      <a href="zh.html#about">關於我</a>
+      <a href="zh.html#demos">展示</a>
+      <a href="zh.html#experience">工作經歷</a>
+      <a href="zh.html#publications">研究發表</a>
+      <a href="#contact">聯絡</a>
+    </nav>
+    <div class="controls">
+      <div class="languages">
+        <a href="kmerformer.html" lang="en">EN</a>
+<span aria-hidden="true">/</span>        <a href="kmerformer-zh.html" lang="zh-Hant" aria-current="page">繁中</a>
+      </div>
+      <button id="theme" aria-pressed="false" aria-label="深色模式" title="切換主題">
+        <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M21.2 13.1A9.3 9.3 0 0 1 10.9 2.8a9.3 9.3 0 1 0 10.3 10.3Z"/>
+</svg><svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="12" r="4.4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"/>
+</svg>
+      </button>
+      <button id="menu" aria-label="選單" aria-expanded="false" aria-controls="nav">
+        <svg class="icon menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M2 6h20M2 12h20M2 18h20"/>
+</svg><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M5 5l14 14M5 19 19 5"/>
+</svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <article class="wrap study">
+    <a class="more back" href="zh.html#work"><svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M3 12h17m-7-7 7 7-7 7"/>
+</svg> 精選作品</a>
+    <div class="study-hero">
+      <div>
+        <p class="category">碩士研究 · 國立臺灣大學</p>
+        <h1 lang="en">KmerFormer</h1>
+        <p class="question">辨別一小段 DNA 來自哪類微生物時，哪些片段最重要？</p>
+        <p>楊明儒 · 2025.02 – 至今</p>
+        <a class="more" href="https://github.com/m2lab-ntu/KmerFormer"><svg class="icon github" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" fill="currentColor" d="M12 .9a11.3 11.3 0 0 0-3.57 22c.56.1.77-.25.77-.54v-2.1c-3.14.69-3.8-1.33-3.8-1.33-.52-1.3-1.26-1.65-1.26-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.17 1.73 1.17 1 1.73 2.64 1.23 3.29.94.1-.73.39-1.23.71-1.52-2.51-.29-5.15-1.26-5.15-5.59 0-1.23.44-2.24 1.16-3.04-.12-.29-.5-1.44.11-3 0 0 .95-.3 3.11 1.16a10.9 10.9 0 0 1 5.66 0C17 5.25 17.95 5.55 17.95 5.55c.61 1.56.23 2.71.11 3 .72.8 1.16 1.81 1.16 3.04 0 4.34-2.64 5.3-5.16 5.58.4.35.77 1.04.77 2.1v3.09c0 .3.2.65.78.54A11.3 11.3 0 0 0 12 .9Z"/>
+</svg> 實驗室公開程式碼 <svg class="icon diagonal" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M5 19 19 5M6 5h13v13"/>
+</svg></a>
+      </div>
+      <img class="illustration" src="assets/kmerformer.webp" width="960" height="400" alt="" />
+    </div>
+    <section class="split">
+      <h2>研究問題</h2>
+      <div>
+        <p>一份樣本可能混有許多種生物的 DNA，定序讀到的每一段「讀序」都只佔基因體的一小部分。我在臺大的碩士研究探討如何表示這些片段，讓模型分辨親緣相近的類群。</p>
+        <p>實驗室公開的 KmerFormer 專案比較從頭訓練的 k-mer Transformer 與預訓練基因體模型，公開版以「屬」為分類單位。下列數字涵蓋我在碩士研究中做的各項實驗，包括「種」層級的分類。</p>
+        <dl class="metrics">
+          <div><dt>個屬</dt><dd>120</dd></div>
+          <div><dt>個物種</dt><dd>1,535</dd></div>
+          <div><dt>次消融實驗</dt><dd>10+</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="split" id="pooling">
+      <h2>池化如何運作</h2>
+      <div>
+        <p>Transformer 會為讀序中的每個片段產生一組數值表示。池化負責把它們合併成一份摘要。我研究的是，讓模型自行分配各位置的權重，會如何改變這份摘要。</p>
+        <fieldset class="pool">
+          <legend>比較池化方式</legend>
+          <input type="radio" name="pooling" id="mean" />
+          <label for="mean">平均池化</label>
+          <input type="radio" name="pooling" id="attention" checked="checked" />
+          <label for="attention">注意力池化</label>
+          <div class="weights" aria-hidden="true">
+            <span>01</span>
+            <span>02</span>
+            <span>03</span>
+            <span>04</span>
+            <span>05</span>
+            <span>06</span>
+            <span>07</span>
+            <span>08</span>
+          </div>
+          <p class="mean-note">每個位置對摘要的貢獻相同。</p>
+          <p class="attention-note">模型學習每個位置應占的比重。長條越高，對摘要的影響就越大。</p>
+          <small>橫軸為片段位置，權重僅供示意，圖中未使用實驗數據。</small>
+        </fieldset>
+      </div>
+    </section>
+    <section class="split">
+      <h2>實驗與論文</h2>
+      <div>
+        <p>在其中一組對照實驗中，我使用有 5 億個參數的基礎模型，透過 LoRA 讓可訓練參數只佔 1.1%。我也比較不同的類別取樣方式，以及分類到屬或種時的差異。</p>
+        <div class="paper">
+          <p class="category">論文已投稿</p>
+          <h3>KmerFormer — 用於總體基因體讀序分類的詞元層級基因體基礎模型</h3>
+          <p><cite>Briefings in Bioinformatics</cite></p>
+        </div>
+        <a class="more" href="zh.html#publications">查看其他研究 <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M3 12h17m-7-7 7 7-7 7"/>
+</svg></a>
+      </div>
+    </section>
+  </article>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div>
+      <h2>與我聯絡</h2>
+      <a href="mailto:ymj0983671795@gmail.com">ymj0983671795@gmail.com <svg class="icon diagonal" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M5 19 19 5M6 5h13v13"/>
+</svg></a>
+    </div>
+    <div class="socials">
+  <a href="https://github.com/YMJ1123" aria-label="GitHub" title="GitHub"><svg class="icon github" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" fill="currentColor" d="M12 .9a11.3 11.3 0 0 0-3.57 22c.56.1.77-.25.77-.54v-2.1c-3.14.69-3.8-1.33-3.8-1.33-.52-1.3-1.26-1.65-1.26-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.17 1.73 1.17 1 1.73 2.64 1.23 3.29.94.1-.73.39-1.23.71-1.52-2.51-.29-5.15-1.26-5.15-5.59 0-1.23.44-2.24 1.16-3.04-.12-.29-.5-1.44.11-3 0 0 .95-.3 3.11 1.16a10.9 10.9 0 0 1 5.66 0C17 5.25 17.95 5.55 17.95 5.55c.61 1.56.23 2.71.11 3 .72.8 1.16 1.81 1.16 3.04 0 4.34-2.64 5.3-5.16 5.58.4.35.77 1.04.77 2.1v3.09c0 .3.2.65.78.54A11.3 11.3 0 0 0 12 .9Z"/>
+</svg></a>
+  <a href="https://www.linkedin.com/in/mingju-yang" aria-label="LinkedIn" title="LinkedIn"><svg class="icon linkedin" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" fill="currentColor" fill-rule="evenodd" d="M3.4 1.5h17.2a1.9 1.9 0 0 1 1.9 1.9v17.2a1.9 1.9 0 0 1-1.9 1.9H3.4a1.9 1.9 0 0 1-1.9-1.9V3.4a1.9 1.9 0 0 1 1.9-1.9Zm1.2 7.9v10h3.1v-10Zm1.55-5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 1 0 0-3.6ZM10 9.4v10h3.1v-5c0-1.45.29-2.56 1.93-2.56 1.59 0 1.66 1.4 1.66 2.63v4.93h3.1v-5.55c0-2.72-.6-4.7-3.72-4.7-1.5 0-2.5.82-3.01 1.64V9.4Z"/>
+</svg></a>
+  <a href="mailto:ymj0983671795@gmail.com" aria-label="電子郵件" title="ymj0983671795@gmail.com"><svg class="icon mail" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/>
+</svg></a>
+</div>
+
+    <a href="#top" class="top">回到頂端 <svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M3 12h17m-7-7 7 7-7 7"/>
+</svg></a>
+  </div>
+</footer>
+
+</body>
+</html>

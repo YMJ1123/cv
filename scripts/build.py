@@ -7,6 +7,8 @@ import re
 import shutil
 import subprocess
 import tempfile
+import xml.etree.ElementTree as ET
+from urllib.parse import urljoin
 
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
@@ -16,6 +18,7 @@ DIST = ROOT / "dist"
 SITE = ROOT / "site"
 PROFILE = ROOT / "data" / "profile.yaml"
 PAGES = {"en": "index.html", "zh": "zh.html"}
+STUDIES = {"en": "kmerformer.html", "zh": "kmerformer-zh.html"}
 CV = {lang: f"MingJu-Yang-CV-{lang.upper()}" for lang in PAGES}
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
@@ -54,17 +57,25 @@ def period(entry, lang):
 def context(profile, lang):
     data = localize(profile, lang)
     entries = {}
-    for section in ("experience", "education", "research", "teaching", "projects", "awards"):
-        for entry in data[section]:
+    web = data["website"]
+    sections = ("experience", "education", "research", "teaching", "projects", "awards")
+    groups = [data[section] for section in sections] + [web["more_projects"]]
+    for group in groups:
+        for entry in group:
             key = entry["id"]
             if key in entries or not re.fullmatch(r"[a-z][a-z0-9-]*", key):
                 raise ValueError(f"Invalid or duplicate entry id: {key}")
             entry["period"] = period(entry, lang)
             entries[key] = entry
+    web["catalog"] = [entries[key] for key in web["project_index"]]
+    for demo in web["demos"]:
+        demo["work"] = entries[demo["ref"]]
     for pub in data["publications"]:
         pub["work"] = entries[pub["ref"]]
     data["featured"] = [entries[key] for key in data["featured"]]
-    return dict(**data, current=entries[profile["current_role"]], cv=CV, pages=PAGES,
+    study = next(pub for pub in data["publications"] if pub["ref"] == web["case_study"]["ref"])
+    return dict(**data, current=entries[profile["current_role"]], cv=CV, study=study,
+                home=PAGES[lang], research_page=STUDIES[lang],
                 names=profile["person"]["name"],
                 lang=lang, locale="en" if lang == "en" else "zh-Hant",
                 tr=lambda en, zh: en if lang == "en" else zh)
@@ -83,19 +94,21 @@ def find_chrome():
     raise FileNotFoundError("Set CHROME to the path of a Chromium or Chrome executable.")
 
 
-def print_pdf(chrome, html):
-    pdf = html.with_suffix(".pdf")
+def render(chrome, html, output, *options):
     cmd = [chrome, "--headless", "--disable-gpu", "--disable-background-networking",
-           f"--user-data-dir={html.parent / 'browser'}", "--no-pdf-header-footer",
-           f"--print-to-pdf={pdf}", html.as_uri()]
+           f"--user-data-dir={html.parent / 'browser'}", *options, html.as_uri()]
     result = subprocess.run(cmd, capture_output=True, timeout=60)
     # Some Linux hosts disable user namespaces for Playwright's headless shell.
-    # The print template is local, script-free, and blocks external assets via CSP.
+    # Both templates are local, script-free and use CSP to block network access.
     if b"No usable sandbox!" in result.stderr or b"Running as root without" in result.stderr:
         result = subprocess.run([chrome, "--no-sandbox", *cmd[1:]], capture_output=True, timeout=60)
-    if result.returncode or not pdf.exists():
-        raise RuntimeError(f"Chrome failed to print {html.name}: {result.stderr.decode()}")
+    if result.returncode or not output.is_file():
+        raise RuntimeError(f"Chrome failed to render {html.name}: {result.stderr.decode()}")
 
+
+def print_pdf(chrome, html):
+    pdf = html.with_suffix(".pdf")
+    render(chrome, html, pdf, "--no-pdf-header-footer", f"--print-to-pdf={pdf}")
     # Omit volatile Chromium timestamps without shifting the PDF's byte offsets.
     raw = pdf.read_bytes()
     header, sep, body = raw.partition(b"endobj")
@@ -108,6 +121,71 @@ def print_pdf(chrome, html):
     text = subprocess.check_output(["pdftotext", str(pdf), "-"], text=True)
     if not text.strip() or "\ufffd" in text:
         raise ValueError(f"Invalid text layer: {pdf.name}")
+
+
+def page_urls(base, pages):
+    return {key: urljoin(base, "" if path == "index.html" else path)
+            for key, path in pages.items()}
+
+
+def page_context(data, is_study):
+    pages = STUDIES if is_study else PAGES
+    lang, web = data["lang"], data["website"]
+    person, role, names = data["person"], data["current"], data["names"]
+    base = web["base_url"]
+    if not base.startswith("https://") or not base.endswith("/"):
+        raise ValueError("website.base_url must be an absolute HTTPS directory URL")
+    urls = page_urls(base, pages)
+    image = f"assets/{'kmerformer' if is_study else 'portfolio'}-{lang}.png"
+    author = {
+        "@type": "Person", "@id": base + "#person", "name": person["name"],
+        "alternateName": [person["short_name"], names["zh" if lang == "en" else "en"]],
+        "jobTitle": role["title"], "worksFor": {"@type": "Organization", "name": role["organization"]},
+        "image": base + web["portrait"], "url": page_urls(base, PAGES)[lang],
+        "sameAs": [data["contact"][key]["url"] for key in ("github", "linkedin")],
+    }
+    if is_study:
+        work = data["study"]["work"]
+        title = f"{work['title']} · {web['case_study']['topic']} · {person['name']}"
+        description = web["case_study"]["description"]
+        entity = {"@type": "CreativeWork", "name": work["title"], "description": work["subtitle"],
+                  "creator": author}
+    else:
+        title = f"{person['name']} ({person['short_name']}) · {role['title']} · {role['organization']}"
+        description = web["description"]
+        entity = author
+    schema = {
+        "@context": "https://schema.org", "@type": "WebPage" if is_study else "ProfilePage",
+        "name": title, "url": urls[lang], "inLanguage": data["locale"],
+        "description": description, "mainEntity": entity, "image": base + image,
+    }
+    return dict(**data, pages=pages, urls=urls, is_study=is_study, title=title,
+                description=description, share=image, schema=schema)
+
+
+def build_pages(chrome, env, stage, data):
+    lang = data["lang"]
+    site = stage / "site"
+    (site / "assets").mkdir(parents=True, exist_ok=True)
+    for is_study, template in ((False, "site.html"), (True, "kmerformer.html")):
+        page = page_context(data, is_study)
+        target = site / page["pages"][lang]
+        target.write_text(env.get_template(template).render(page), encoding="utf-8")
+        preview = stage / "share.html"
+        preview.write_text(env.get_template("share.html").render(
+            page, assets=(SITE / "assets").as_uri()), encoding="utf-8")
+        image = site / page["share"]
+        render(chrome, preview, image, "--hide-scrollbars", "--window-size=1200,630",
+               "--force-device-scale-factor=1", f"--screenshot={image}")
+
+
+def sitemap(base, target):
+    root = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+    for pages in (PAGES, STUDIES):
+        for url in page_urls(base, pages).values():
+            ET.SubElement(ET.SubElement(root, "url"), "loc").text = url
+    ET.indent(root)
+    ET.ElementTree(root).write(target, encoding="utf-8", xml_declaration=True)
 
 
 def build(private=False):
@@ -128,27 +206,28 @@ def build(private=False):
     # Only replace generated files once both language builds have succeeded.
     with tempfile.TemporaryDirectory() as folder:
         stage = Path(folder)
-        for lang, filename in PAGES.items():
+        for lang in PAGES:
             data = context(profile, lang)
             html = stage / f"{CV[lang]}.html"
             html.write_text(env.get_template("cv.html").render(data, private_phone=phone),
                             encoding="utf-8")
             print_pdf(chrome, html)
             if not private:
-                (stage / filename).write_text(env.get_template("site.html").render(data), encoding="utf-8")
+                build_pages(chrome, env, stage, data)
+                (stage / "site/cv").mkdir(exist_ok=True)
+                shutil.copyfile(html.with_suffix(".pdf"), stage / "site/cv" / f"{CV[lang]}.pdf")
+        if not private:
+            sitemap(profile["website"]["base_url"], stage / "site/sitemap.xml")
 
         output.mkdir(parents=True, exist_ok=True, mode=0o700 if private else 0o755)
-        for lang, filename in PAGES.items():
+        for lang in PAGES:
             for suffix in ("pdf", "html"):
                 name = f"{CV[lang]}.{suffix}"
                 shutil.copyfile(stage / name, output / name)
             print(f"Built {output.relative_to(ROOT)}/{CV[lang]}.{{html,pdf}}")
-            if private:
-                continue
-            (SITE / "cv").mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(stage / f"{CV[lang]}.pdf", SITE / "cv" / f"{CV[lang]}.pdf")
-            shutil.copyfile(stage / filename, SITE / filename)
-            print(f"Built site/{filename}")
+        if not private:
+            shutil.copytree(stage / "site", SITE, dirs_exist_ok=True)
+            print("Built bilingual portfolio, research pages, social cards and sitemap.")
 
 
 if __name__ == "__main__":

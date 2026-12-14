@@ -88,8 +88,8 @@ research:
     start: 2025-02
     end: present
     summary:
-      en: A genomic Transformer that classifies short metagenomic reads across 1,535 species.
-      zh: 以基因體 Transformer 分類總體基因體短讀序，涵蓋 1,535 個物種。
+      en: My thesis explores how Transformers classify short DNA reads in a study spanning 1,535 species.
+      zh: 我的碩士研究探討如何用 Transformer 分類總體基因體短讀序，研究範圍涵蓋 1,535 個物種。
     bullets:
       - en: Preserved the full sequence of token embeddings and learned attention pooling in place of mean pooling.
         zh: 保留完整詞元嵌入序列，以可學習的注意力池化取代平均池化。
@@ -242,3 +242,105 @@ activities:
     zh: 國際學伴計畫（ICL）：與國際學生合作，透過文化交流陪伴偏鄉學童。
   - {en: "Interests — Scripted mystery games, singing, and football.", zh: 興趣包括劇本殺、唱歌與足球。}
 featured: [kmerformer, asrock, techbio]
+
+# Website-only material. The print CV keeps its own concise project selection above.
+website:
+  base_url: https://ymj1123.github.io/cv/
+  portrait: assets/ming-ju-yang.webp
+  description:
+    en: Ming-Ju Yang (Louis Yang), AI R&D engineer at ASRock in Taipei. Explore my KmerFormer research at NTU, interactive AI projects and bilingual CV.
+    zh: 楊明儒（Ming-Ju Yang／Louis Yang），華擎科技 AI 研發工程師。這裡有我在臺大的 KmerFormer 研究、AI 與電腦視覺作品、互動展示和中英文履歷。
+  about:
+    - en: I’m Louis, an AI R&D engineer at ASRock in Taipei. I studied biomechatronics at National Taiwan University, then moved into biomedical electronics and bioinformatics for my master’s research.
+      zh: 我是楊明儒，也可以叫我 Louis。目前在台北的華擎科技 AI 研發中心工作。我從臺大生物機電工程學系畢業後，進入臺大生醫電子與資訊學研究所，研究如何用深度學習分析基因體資料。
+    - en: My research asks how much a model can learn from a short fragment of DNA. Outside the lab, I like building tools for people around me. For example, I built a Discord bot to keep track of group orders.
+      zh: 做研究時，我想知道模型能從一小段 DNA 讀出多少資訊。平常我也喜歡替身邊的人做工具，像是把散落在 Discord 聊天室裡的團購訊息整理成一張能結帳的清單。
+    - en: Away from the keyboard, I play basketball and enjoy a good murder mystery game. I’ve also worked with international students to bring cultural exchanges to rural classrooms in Taiwan.
+      zh: 工作之餘我會打籃球、玩劇本殺，也曾參與國際學伴計畫，和國際學生一起陪偏鄉學童認識不同文化。
+  case_study:
+    ref: kmerformer
+    source: https://github.com/m2lab-ntu/KmerFormer
+    topic: {en: Short-read classification, zh: 總體基因體短讀序分類}
+    description:
+      en: My master’s research at NTU compares how Transformers represent short DNA reads. Explore KmerFormer, the pooling illustration and the lab’s public code.
+      zh: 楊明儒在臺大的 KmerFormer 碩士研究，探討 Transformer 如何表示與分類總體基因體短讀序。透過互動圖解比較平均池化和注意力池化，並查看實驗室公開程式碼。
+    question:
+      en: Which parts of a short DNA read matter most when identifying its source?
+      zh: 辨別一小段 DNA 來自哪類微生物時，哪些片段最重要？
+    overview:
+      en: A sample can contain DNA from many organisms. We see fragments called reads, often just a tiny part of a genome. My master’s research at National Taiwan University asks how to represent each fragment so a classifier can tell closely related groups apart.
+      zh: 一份樣本可能混有許多種生物的 DNA，定序讀到的每一段「讀序」都只佔基因體的一小部分。我在臺大的碩士研究探討如何表示這些片段，讓模型分辨親緣相近的類群。
+    scope:
+      en: The lab’s public KmerFormer project compares a k-mer Transformer trained from scratch with pretrained genomic models. It reports genus-level predictions. The figures below describe the broader set of experiments in my thesis, including species-level classification.
+      zh: 實驗室公開的 KmerFormer 專案比較從頭訓練的 k-mer Transformer 與預訓練基因體模型，公開版以「屬」為分類單位。下列數字涵蓋我在碩士研究中做的各項實驗，包括「種」層級的分類。
+    metrics:
+      - {value: "120", label: {en: Genera, zh: 個屬}}
+      - {value: "1,535", label: {en: Species, zh: 個物種}}
+      - {value: "10+", label: {en: Ablation experiments, zh: 次消融實驗}}
+    pooling:
+      en: A Transformer gives each part of a read a numerical representation. Pooling combines those representations into one summary. I studied what changes when the model can assign different weights to different positions.
+      zh: Transformer 會為讀序中的每個片段產生一組數值表示。池化負責把它們合併成一份摘要。我研究的是，讓模型自行分配各位置的權重，會如何改變這份摘要。
+    comparison:
+      en: One comparison used a foundation model with 500 million parameters. With LoRA, just 1.1% of the parameters were trainable. I also compared how the choice of class sampling and the level of classification affected the experiments.
+      zh: 在其中一組對照實驗中，我使用有 5 億個參數的基礎模型，透過 LoRA 讓可訓練參數只佔 1.1%。我也比較不同的類別取樣方式，以及分類到屬或種時的差異。
+  demos:
+    - ref: fireflies
+      label: {en: Fireflies, zh: 螢火蟲}
+      title: {en: How fireflies find a rhythm, zh: 螢火蟲怎麼一起發光？}
+      text:
+        en: Each firefly starts with its own rhythm. Increase the coupling to see the Kuramoto model bring them into sync. A synchrony score near 1 means they flash together.
+        zh: 每隻螢火蟲都有自己的節奏。把耦合強度往右拉，看看 Kuramoto 模型如何讓牠們逐漸同步。同步度越接近 1，閃光的時間就越一致。
+    - ref: wishlist
+      label: {en: Group orders, zh: 團購分帳}
+      title: {en: From Discord to checkout, zh: 從 Discord 訊息到團購結帳}
+      text:
+        en: My bot turns chat messages into a shared shopping list. It reads receipts and splits the bill. Try changing the total to see how the cost is divided in proportion to each person’s order.
+        zh: 我做的機器人會把聊天訊息整理成共用購物清單，還能讀取訂單截圖並分帳。試著調整實付總額，看看每個人依商品金額比例要分攤多少。
+    - ref: agents
+      label: {en: LLM agents, zh: 語言模型代理}
+      title: {en: "What do agents remember?", zh: AI 代理記得什麼？}
+      source: https://github.com/YMJ1123/generative_agents_chinese
+      text:
+        en: In our team project, characters remember past conversations and use those memories to decide what to do next. Our presentation follows how information travels between them.
+        zh: 在這份團隊專案中，角色會記住過去的對話，並用這些記憶決定下一步。課程報告展示了消息如何在角色之間傳遞。
+  project_index: [fraud, fairness, camera, toeic, inpainting, take6, wetting, ocr]
+  more_projects:
+    - id: fraud
+      title: {en: Scam detection in Discord, zh: Discord 防詐訊息分析}
+      url: https://github.com/YMJ1123/scam_detection_n8n
+      related: {label: {en: "Related team project · FakeOff", zh: "相關團隊專案 · 麥騙 FakeOff"}, url: "https://github.com/YMJ1123/FakeOff"}
+      summary:
+        en: An n8n workflow routes suspicious messages and screenshots to separate checks, then returns a single risk summary in Discord.
+        zh: 以 n8n 串接語言模型和查詢服務，分別檢查可疑訊息與截圖，再整理成一份風險摘要回傳到 Discord。
+    - id: fairness
+      title: {en: Fairness in recommendations, zh: 推薦系統的公平性評估}
+      url: https://github.com/minson18/Demographic_Fairness_Plugin
+      summary:
+        en: I contributed training and evaluation code to a PyTorch recommender that compares ranking quality with disparities between demographic groups.
+        zh: 參與 PyTorch 推薦系統的訓練和評估程式開發，同時檢視推薦排序品質與不同人口群體間的差異。
+    - id: toeic
+      title: {en: TOEIC Part 5 practice, zh: 多益 Part 5 文法特訓}
+      url: https://github.com/YMJ1123/toeic-part5
+      related: {label: {en: "Try the app · Chinese", zh: 開啟練習站}, url: "https://ymj1123.github.io/toeic-part5/"}
+      summary:
+        en: A browser-based grammar trainer with timed mock tests, a review list for missed questions and shareable progress reports.
+        zh: 在瀏覽器裡練習文法，支援限時模擬考、錯題複習和進度報告分享，出題時優先挑選沒練過的題目。
+    - id: inpainting
+      title: {en: 3D scene editing, zh: 3D 場景影像補繪}
+      url: https://github.com/YMJ1123/3D-Scene-In-Out-Painting
+      summary:
+        en: A graphical interface and video processing extensions built on the open-source Inpaint Anything project.
+        zh: 以開源專案 Inpaint Anything 為基礎，擴充圖形操作介面與影片處理功能。
+    - id: wetting
+      title: {en: Tracking wetting on test paper, zh: 試紙浸潤影像分析}
+      url: https://github.com/YMJ1123/VideoProcessing_testpaper_QT
+      related: {label: {en: "Watch tutorial · Chinese", zh: 觀看操作教學}, url: "https://youtu.be/Sdbun6kWR_0"}
+      summary:
+        en: A desktop tool for following the wet area on a strip of paper over time, with live previews of color filters and edge detection.
+        zh: 從影片追蹤試紙上的浸潤範圍，調整色彩篩選與邊緣偵測設定時，即時預覽處理結果。
+    - id: ocr
+      title: {en: License plate OCR, zh: 車牌文字辨識}
+      url: https://github.com/YMJ1123/OCR_License_Plate
+      summary:
+        en: A PyQt application for comparing OpenCV image filters and reading license plates with Tesseract OCR.
+        zh: 在 PyQt 介面比較 OpenCV 影像濾鏡的效果，並以 Tesseract OCR 辨識車牌文字。

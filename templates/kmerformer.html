@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block main %}
+  {% set story = website.case_study %}
+  <article class="wrap study">
+    <a class="more back" href="{{ home }}#work">{{ icon("arrow") }} {{ tr("Featured work", "精選作品") }}</a>
+    <div class="study-hero">
+      <div>
+        <p class="category">{{ tr("Master’s research · NTU", "碩士研究 · 國立臺灣大學") }}</p>
+        <h1 lang="en">{{ study.work.title }}</h1>
+        <p class="question">{{ story.question }}</p>
+        <p>{{ person.name }} · {{ study.work.period }}</p>
+        <a class="more" href="{{ story.source }}">{{ icon("github") }} {{ tr("Lab repository", "實驗室公開程式碼") }} {{ icon("diagonal") }}</a>
+      </div>
+      <img class="illustration" src="assets/kmerformer.webp" width="960" height="400" alt="" />
+    </div>
+    <section class="split">
+      <h2>{{ tr("The question", "研究問題") }}</h2>
+      <div>
+        <p>{{ story.overview }}</p>
+        <p>{{ story.scope }}</p>
+        <dl class="metrics">
+          {% for metric in story.metrics %}
+          <div><dt>{{ metric.label }}</dt><dd>{{ metric.value }}</dd></div>
+          {% endfor %}
+        </dl>
+      </div>
+    </section>
+    <section class="split" id="pooling">
+      <h2>{{ tr("How pooling works", "池化如何運作") }}</h2>
+      <div>
+        <p>{{ story.pooling }}</p>
+        <fieldset class="pool">
+          <legend>{{ tr("Compare pooling methods", "比較池化方式") }}</legend>
+          <input type="radio" name="pooling" id="mean" />
+          <label for="mean">{{ tr("Mean pooling", "平均池化") }}</label>
+          <input type="radio" name="pooling" id="attention" checked="checked" />
+          <label for="attention">{{ tr("Attention pooling", "注意力池化") }}</label>
+          <div class="weights" aria-hidden="true">
+            {% for position in range(1, 9) %}
+            <span>{{ "%02d"|format(position) }}</span>
+            {% endfor %}
+          </div>
+          <p class="mean-note">{{ tr("Each position contributes equally to the summary.", "每個位置對摘要的貢獻相同。") }}</p>
+          <p class="attention-note">{{ tr("The model learns how much each position contributes. Taller bars carry more weight.", "模型學習每個位置應占的比重。長條越高，對摘要的影響就越大。") }}</p>
+          <small>{{ tr("Illustrative weights by position. This diagram uses no model outputs.", "橫軸為片段位置，權重僅供示意，圖中未使用實驗數據。") }}</small>
+        </fieldset>
+      </div>
+    </section>
+    <section class="split">
+      <h2>{{ tr("Experiments", "實驗與論文") }}</h2>
+      <div>
+        <p>{{ story.comparison }}</p>
+        <div class="paper">
+          <p class="category">{{ study.type }}</p>
+          <h3>{{ study.work.title }} — {{ study.work.subtitle }}</h3>
+          <p><cite>{{ study.venue }}</cite></p>
+        </div>
+        <a class="more" href="{{ home }}#publications">{{ tr("All research", "查看其他研究") }} {{ icon("arrow") }}</a>
+      </div>
+    </section>
+  </article>
+{% endblock %}

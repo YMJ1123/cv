@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="{{ locale }}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="author" content="{{ names.en }}" />
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description }}" />
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+  <link rel="canonical" href="{{ urls[lang] }}" />
+  <link rel="alternate" hreflang="en" href="{{ urls.en }}" />
+  <link rel="alternate" hreflang="zh-Hant" href="{{ urls.zh }}" />
+  <link rel="alternate" hreflang="x-default" href="{{ urls.en }}" />
+  <link rel="sitemap" type="application/xml" href="sitemap.xml" />
+  <meta property="og:type" content="{{ 'website' if is_study else 'profile' }}" />
+  <meta property="og:title" content="{{ title }}" />
+  <meta property="og:description" content="{{ description }}" />
+  <meta property="og:url" content="{{ urls[lang] }}" />
+  <meta property="og:locale" content="{{ tr('en_US', 'zh_TW') }}" />
+  <meta property="og:locale:alternate" content="{{ tr('zh_TW', 'en_US') }}" />
+  <meta property="og:image" content="{{ website.base_url }}{{ share }}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="{{ title }}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="{{ website.base_url }}{{ share }}" />
+  <script type="application/ld+json">{{ schema | tojson }}</script>
+  <link rel="stylesheet" href="assets/site.css" />
+  <script src="assets/site.js"></script>
+  {% if not is_study %}
+  <script defer="defer" src="assets/demos.js"></script>
+  {% endif %}
+
+</head>
+<body id="top">
+{% from 'icons.html' import icon %}
+{% macro socials() %}
+<div class="socials">
+  <a href="{{ contact.github.url }}" aria-label="GitHub" title="GitHub">{{ icon("github") }}</a>
+  <a href="{{ contact.linkedin.url }}" aria-label="LinkedIn" title="LinkedIn">{{ icon("linkedin") }}</a>
+  <a href="mailto:{{ contact.email }}" aria-label="{{ tr('Email', '電子郵件') }}" title="{{ contact.email }}">{{ icon("mail") }}</a>
+</div>
+{% endmacro %}
+{% macro details(entry) %}
+  <ul>
+    {% for bullet in entry.bullets %}
+    <li>{{ bullet }}</li>
+    {% endfor %}
+  </ul>
+{% endmacro %}
+{% macro close_button() %}
+  <form method="dialog">
+    <button aria-label="{{ tr('Close', '關閉') }}">{{ icon("close") }}</button>
+  </form>
+{% endmacro %}
+{% set work_label = tr("Work", "作品") %}
+{% set experience_label = tr("Experience", "工作經歷") %}
+{% set publications_label = tr("Publications", "研究發表") %}
+{% set contact_label = tr("Contact", "聯絡") %}
+{% set projects_label = tr("Project demos", "專案展示") %}
+{% set prefix = home if is_study else "" %}
+<a href="#main" class="skip">{{ tr("Skip to content", "跳至主要內容") }}</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="{{ prefix }}#top">
+      <img src="assets/mark.svg" width="44" height="34" alt="" />
+      {{ person.short_name }}
+    </a>
+    <nav id="nav" aria-label="{{ tr('Main', '主要選單') }}">
+      <a href="{{ prefix }}#work">{{ work_label }}</a>
+      <a href="{{ prefix }}#about">{{ tr("About", "關於我") }}</a>
+      <a href="{{ prefix }}#demos">{{ tr("Demos", "展示") }}</a>
+      <a href="{{ prefix }}#experience">{{ experience_label }}</a>
+      <a href="{{ prefix }}#publications">{{ publications_label }}</a>
+      <a href="#contact">{{ contact_label }}</a>
+    </nav>
+    <div class="controls">
+      <div class="languages">
+        {% for key, label in [('en', 'EN'), ('zh', '繁中')] %}
+        {% if not loop.first %}<span aria-hidden="true">/</span>{% endif %}
+        <a href="{{ pages[key] }}" lang="{{ 'en' if key == 'en' else 'zh-Hant' }}"{% if lang == key %} aria-current="page"{% endif %}>{{ label }}</a>
+        {% endfor %}
+      </div>
+      <button id="theme" aria-pressed="false" aria-label="{{ tr('Dark mode', '深色模式') }}" title="{{ tr('Switch theme', '切換主題') }}">
+        {{ icon("moon") }}{{ icon("sun") }}
+      </button>
+      <button id="menu" aria-label="{{ tr('Menu', '選單') }}" aria-expanded="false" aria-controls="nav">
+        {{ icon("menu") }}{{ icon("close") }}
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  {% block main %}{% endblock %}
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div>
+      <h2>{{ tr("Get in touch", "與我聯絡") }}</h2>
+      <a href="mailto:{{ contact.email }}">{{ contact.email }} {{ icon('diagonal') }}</a>
+    </div>
+    {{ socials() }}
+    <a href="#top" class="top">{{ tr("Back to top", "回到頂端") }} {{ icon("arrow") }}</a>
+  </div>
+</footer>
+
+{% block dialogs %}{% endblock %}
+</body>
+</html>

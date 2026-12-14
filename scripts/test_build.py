@@ -1,6 +1,8 @@
 """Offline smoke tests. Run with python3 scripts/test_build.py."""
+import json
 from pathlib import Path
 import re
+import struct
 import subprocess
 import sys
 from urllib.parse import urlsplit
@@ -11,6 +13,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 DIST = ROOT / "dist"
+RESEARCH = {"en": "kmerformer.html", "zh": "kmerformer-zh.html"}
 LANGUAGES = {"en": ("index.html", "en"), "zh": ("zh.html", "zh-Hant")}
 
 
@@ -35,7 +38,7 @@ def check_html(path, locale):
     ids = [node.get("id") for node in doc.iter() if "id" in node.attrib]
     assert len(ids) == len(set(ids)), f"Duplicate id in {path}"
     for node in doc.iter():
-        for key in ("data-dialog", "aria-controls", "aria-labelledby"):
+        for key in ("data-dialog", "aria-controls", "aria-labelledby", "for"):
             if key in node.attrib:
                 assert node.get(key) in ids, f"Missing target in {node.attrib}"
         for key in ("src", "href"):
@@ -47,6 +50,8 @@ def check_html(path, locale):
             elif url.path:
                 target = path.parent / url.path
                 assert target.is_file() and target.stat().st_size, target
+                if url.fragment:
+                    assert f'id="{url.fragment}"' in target.read_text(encoding="utf-8"), url
             else:
                 assert url.fragment in ids, f"Broken anchor in {node.attrib}"
     return doc
@@ -69,6 +74,28 @@ def check_pdf(path, phrases, contacts):
     print(f"Verified {path.name} ({pages} pages, {len(raw):,} bytes)")
 
 
+def check_metadata(doc, locale, canonical, urls, base, kind):
+    head = doc.find("head")
+    assert head.find("link[@rel='canonical']").get("href") == canonical
+    alternates = {a.get("hreflang"): a.get("href") for a in head.findall("link[@rel='alternate']")}
+    assert alternates == {**urls, "x-default": urls["en"]}
+    meta = {m.get("property") or m.get("name"): m.get("content") for m in head.iter("meta")}
+    assert meta["og:url"] == canonical and meta["description"] == meta["og:description"]
+    assert meta["og:title"] == head.findtext("title")
+    assert meta["twitter:card"] == "summary_large_image"
+    image = meta["og:image"]
+    assert image.startswith(base + "assets/") and image == meta["twitter:image"]
+    png = (SITE / image.removeprefix(base)).read_bytes()
+    assert png[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II", png[16:24]) == (1200, 630)
+    schema = json.loads(head.findtext("script[@type='application/ld+json']"))
+    assert schema["@type"] == kind and schema["inLanguage"] == locale
+    assert schema["url"] == canonical and schema["image"] == image
+    person = schema["mainEntity"] if kind == "ProfilePage" else schema["mainEntity"]["creator"]
+    assert person["@type"] == "Person"
+    assert meta["author"] in [person["name"], *person["alternateName"]]
+    assert "telephone" not in person
+
+
 def test_build():
     profile = yaml.safe_load((ROOT / "data/profile.yaml").read_text(encoding="utf-8"))
     for key in ("experience", "education", "publications", "projects", "skills", "awards", "contact"):
@@ -85,6 +112,12 @@ def test_build():
         assert (ROOT / file).read_bytes() == data, f"Unexpected change to {file}"
 
     downloads = {f"MingJu-Yang-CV-{lang.upper()}.pdf" for lang in LANGUAGES}
+    web = profile["website"]
+    base = web["base_url"]
+    home_urls = {"en": base, "zh-Hant": base + LANGUAGES["zh"][0]}
+    case_urls = {LANGUAGES[key][1]: base + filename for key, filename in RESEARCH.items()}
+    sitemap = ET.parse(SITE / "sitemap.xml")
+    assert {loc.text for loc in sitemap.iterfind(".//{*}loc")} == set(home_urls.values()) | set(case_urls.values())
     scripts = set()
     for lang, (filename, locale) in LANGUAGES.items():
         stem = f"MingJu-Yang-CV-{lang.upper()}"
@@ -99,19 +132,34 @@ def test_build():
                 assert phrase in text, f"Missing {phrase} in {locale} HTML"
         assert {a.get("href") for a in cv.findall(".//header//a")} == contacts
         check_pdf(DIST / f"{stem}.pdf", phrases, contacts)
-        assert set(profile["featured"]) <= {n.get("data-dialog") for n in site.iter("button")}
+        case = check_html(SITE / RESEARCH[lang], locale)
+        check_metadata(site, locale, home_urls[locale], home_urls, base, "ProfilePage")
+        check_metadata(case, locale, case_urls[locale], case_urls, base, "WebPage")
+        assert site.find(".//img[@src='" + web["portrait"] + "']") is not None
+        assert len(site.findall(".//div[@class='catalog']/article")) == len(web["project_index"])
+        assert len(site.findall(".//article[@class='demo']")) == len(web["demos"])
+        assert set(profile["featured"]) - {web["case_study"]["ref"]} <= {
+            n.get("data-dialog") for n in site.iter("button")}
+        assert RESEARCH[lang] in {a.get("href") for a in site.iter("a")}
+        assert {*RESEARCH.values(), web["case_study"]["source"]} <= {a.get("href") for a in case.iter("a")}
+        for phrase in ("KmerFormer", "1,535", profile["publications"][0]["type"][lang]):
+            assert phrase in "".join(case.itertext())
         assert set(p[0] for p in LANGUAGES.values()) <= {a.get("href") for a in site.iter("a")}
         links = [SITE / a.get("href") for a in site.findall(".//a[@download]")]
         assert {link.name for link in links} == downloads, filename
         for link in links:
             assert link.read_bytes() == (DIST / link.name).read_bytes(), link
-        for tag in site.iter("script"):
-            assert tag.get("src") and not tag.text, "Keep JavaScript in external files"
-            scripts.add(SITE / tag.get("src"))
+        for doc in (site, case):
+            for tag in doc.iter("script"):
+                if tag.get("type") == "application/ld+json":
+                    check_public(json.dumps(json.loads(tag.text), ensure_ascii=False), filename)
+                else:
+                    assert tag.get("src") and not tag.text, "Keep JavaScript in external files"
+                    scripts.add(SITE / tag.get("src"))
     assert scripts, "No site script found"
     for script in scripts:
         subprocess.run(["node", "--check", str(script)], check=True)
-    print("Passed YAML, build, PDF, HTML, download and JavaScript checks.")
+    print("Passed YAML, build, PDF, HTML, SEO, social card, download and JavaScript checks.")
 
 
 if __name__ == "__main__":

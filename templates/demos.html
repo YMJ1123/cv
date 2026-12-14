@@ -1,0 +1,112 @@
+  <section class="wrap showcase" id="demos">
+    <div class="section-bar">
+      <h2>{{ projects_label }}</h2>
+      <a class="more" href="#projects">{{ tr("More projects", "更多專案") }} {{ icon("arrow") }}</a>
+    </div>
+    <div class="demo-links" role="group" aria-label="{{ projects_label }}">
+      {% for demo in website.demos %}
+      <a id="{{ demo.ref }}" href="#{{ demo.ref }}" aria-controls="{{ demo.ref }}-panel">{{ demo.label }}</a>
+      {% endfor %}
+    </div>
+    {% for demo in website.demos %}
+    {% set project = demo.work %}
+    <article class="demo" id="{{ demo.ref }}-panel" aria-labelledby="{{ demo.ref }}-title">
+      <div class="demo-text">
+        <p class="category">{{ project.period }}</p>
+        <h3 id="{{ demo.ref }}-title">{{ demo.title }}</h3>
+        <p>{{ demo.text }}</p>
+        {% if demo.ref == "wishlist" %}<p>{{ project.bullets[0] }}</p>{% endif %}
+        <a class="more" href="{{ demo.source | default(project.url) }}">{{ icon("github") }} {{ tr("Source code", "原始碼") }} {{ icon("diagonal") }}</a>
+        <details>
+          <summary>{{ tr("Project details", "專案細節") }} {{ icon("plus") }}</summary>
+          {% if demo.ref == 'wishlist' %}
+          <ul>{% for bullet in project.bullets[1:] %}<li>{{ bullet }}</li>{% endfor %}</ul>
+          {% else %}
+          {{ details(project) }}
+          {% endif %}
+        </details>
+      </div>
+      {% if demo.ref == "fireflies" %}
+      <div class="night interactive">
+        <canvas width="740" height="265" aria-hidden="true"></canvas>
+        <div class="meter">
+          <span>{{ tr("Synchrony", "同步度") }} <strong id="sync">—</strong></span>
+          <button id="pause" data-start="{{ tr('Play', '播放') }}" data-stop="{{ tr('Pause', '暫停') }}">{{ tr("Pause", "暫停") }}</button>
+          <button id="restart">{{ tr("Reset", "重設") }}</button>
+        </div>
+        <div class="slider">
+          <label for="coupling">{{ tr("Coupling", "耦合強度") }}</label>
+          <input id="coupling" type="range" min="0" max="4" step="0.1" value="0.6" />
+          <output for="coupling">0.6</output>
+        </div>
+      </div>
+      {% elif demo.ref == "wishlist" %}
+      <div class="receipt interactive">
+        <p class="category">{{ tr("Sample order", "範例訂單") }}</p>
+        <table>
+          <thead><tr><th>{{ tr("Member", "成員") }}</th><th>{{ tr("Items (CNY)", "商品金額（人民幣）") }}</th><th>{{ tr("Share (NT$)", "分攤（台幣）") }}</th></tr></thead>
+          <tbody>
+            {% for name, amount in [('Lin', 45), ('Alex', 30), ('Kai', 25)] %}
+            <tr><th scope="row">{{ name }}</th><td>{{ amount }}</td><td class="share">{{ amount * 5 }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        <div class="slider">
+          <label for="total">{{ tr("Paid", "實付總額") }}</label>
+          <input type="range" id="total" min="400" max="800" value="500" />
+          <output for="total">NT$500</output>
+        </div>
+        <small>{{ tr("Local example only. No connection to Discord or an AI service.", "本機試算範例，未連線到 Discord 或 AI 服務。") }}</small>
+      </div>
+      {% elif demo.ref == "agents" %}
+      <a class="night talk" href="{{ project.url }}">
+        <svg viewBox="0 0 480 180" aria-hidden="true" fill="none" stroke="currentColor">
+          <path opacity=".4" stroke-dasharray="4 4" d="M18 40 120 81 65 154 18 40 184 16 120 81 161 139 65 154M184 16 240 90 161 139M240 90 321 44 341 148 240 90M321 44 370 19 453 90 341 148 406 163 453 90 321 44"/>
+          {% for x, y in [(18,40),(120,81),(65,154),(184,16),(161,139),(321,44),(341,148),(370,19),(453,90),(406,163)] %}
+          <circle cx="{{ x }}" cy="{{ y }}" r="7" fill="#142a43" />
+          <circle cx="{{ x }}" cy="{{ y }}" r="12" opacity=".25" />
+          {% endfor %}
+          <circle cx="240" cy="90" r="37" fill="#fcfbf7" stroke="none" />
+          <path fill="#c84318" stroke="none" d="M232 74v32l24-16z"/>
+        </svg>
+        <span>{{ tr("Watch the presentation", "觀看課程報告") }} {{ icon("diagonal") }}</span>
+        <small>YouTube · {{ tr("Mandarin", "中文") }}</small>
+      </a>
+      {% endif %}
+    </article>
+    {% endfor %}
+    <noscript><p>{{ tr("Enable JavaScript for the simulations or explore the source links above.", "開啟 JavaScript 即可操作模擬，也可以直接查看上方原始碼。") }}</p></noscript>
+  </section>
+
+  {% macro project_rows(items) %}
+  <div class="catalog">
+    {% for project in items %}
+    <article>
+      <h3><a href="{{ project.url }}">{{ project.title }} {{ icon("diagonal") }}</a></h3>
+      <p>{{ project.summary }}</p>
+      {% if project.related is defined %}
+      <a class="more" href="{{ project.related.url }}">{{ project.related.label }} {{ icon("diagonal") }}</a>
+      {% endif %}
+      {% if project.bullets is defined %}
+      <details>
+        <summary>{{ tr("Project details", "專案細節") }} {{ icon('plus') }}</summary>
+        {{ details(project) }}
+      </details>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% endmacro %}
+  <section id="projects" class="wrap showcase">
+    <div class="section-bar">
+      <h2>{{ tr("More projects", "更多專案") }}</h2>
+      <a class="more" href="{{ contact.github.url }}?tab=repositories">GitHub {{ icon("diagonal") }}</a>
+    </div>
+    {{ project_rows(website.catalog[:4]) }}
+    {% if website.catalog|length > 4 %}
+    <details class="archive">
+      <summary>{{ tr("More from the archive", "其他作品") }} ({{ website.catalog|length - 4 }}) {{ icon("plus") }}</summary>
+      {{ project_rows(website.catalog[4:]) }}
+    </details>
+    {% endif %}
+  </section>
