@@ -76,7 +76,12 @@
       <p><strong>{{ skill.label }}</strong> · {{ skill.details }}</p>
       {% endfor %}
     </section>
-    {{ section(tr("Certifications & awards", "證書與獎項"), awards) }}
+    <section>
+      <h2>{{ tr("Certifications & awards", "證書與獎項") }}</h2>
+      {% for award in awards %}
+      <p><strong>{{ award.title }}</strong>{% if award.organization is defined %} · {{ award.organization }}{% endif %}{% if award.period %} · {{ award.period }}{% endif %}</p>
+      {% endfor %}
+    </section>
     <section>
       <h2>{{ tr("Activities & interests", "課外活動與興趣") }}</h2>
       {{ bullets(activities) }}

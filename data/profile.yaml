@@ -223,6 +223,27 @@ skills:
       en: Native Chinese, fluent English (TOEIC 910, TOEFL iBT 100)
       zh: 中文為母語，英文流利（TOEIC 910、TOEFL iBT 100）
 awards:
+  - id: claude-architect
+    title: {en: "Claude Certified Architect – Foundations", zh: "Claude Certified Architect – Foundations 認證"}
+    organization: {en: Anthropic, zh: Anthropic}
+    date: 2026-12
+    summary:
+      en: Passed Anthropic's foundations-level certification for designing solutions on Claude.
+      zh: 通過 Anthropic 的 Claude 解決方案架構基礎認證。
+  - id: nvidia-dli
+    title: {en: "NVIDIA DLI: Fundamentals of Deep Learning", zh: "NVIDIA DLI 深度學習基礎認證"}
+    organization: {en: NVIDIA Deep Learning Institute, zh: NVIDIA 深度學習學院}
+    date: 2025-09
+    summary:
+      en: Certified in the fundamentals of training and deploying deep neural networks.
+      zh: 取得深度神經網路訓練與部署基礎的認證。
+  - id: gemini-educator
+    title: {en: Google Gemini Certified Educator, zh: Google Gemini 認證教育者}
+    organization: {en: Google, zh: Google}
+    date: 2025-09
+    summary:
+      en: Certified in using Gemini for teaching and learning (valid through 2028-09).
+      zh: 取得以 Gemini 輔助教學的認證（效期至 2028 年 9 月）。
   - id: tsmc
     title: {en: TSMC Semiconductor Curriculum Certificate, zh: 台積電半導體學程證書}
     organization: {en: NTU & TSMC, zh: 國立臺灣大學與台積電}
